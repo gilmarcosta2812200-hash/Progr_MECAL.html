@@ -978,6 +978,15 @@
         .fae-table tbody td { padding:8px 10px; border-bottom:1px solid var(--row-border-light); color:var(--text-1); }
         .fae-table tbody tr:hover { background:var(--row-hover); }
         .fae-table td.fae-desc { max-width:320px; }
+        .fae-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+        .fae-table tbody tr.fae-group-row td { background:var(--surface-2); border-bottom:1px solid var(--border); border-top:1px solid var(--border); padding:9px 10px; cursor:pointer; user-select:none; }
+        .fae-table tbody tr.fae-group-row:hover td { background:var(--surface-3); }
+        .fae-group-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+        .fae-group-chev { display:inline-block; font-size:0.65rem; color:var(--text-3); transition:transform 0.15s; width:10px; }
+        .fae-group-row.expanded .fae-group-chev { transform:rotate(90deg); }
+        .fae-group-name { font-weight:700; font-size:0.85rem; color:var(--text-1); text-transform:uppercase; letter-spacing:0.3px; }
+        .fae-group-count { font-size:0.72rem; color:var(--text-3); }
+        .fae-group-stats { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
 
         /* ===================== CRONOGRAMA (Gerencial · Tabela Cronograma) ===================== */
         .cron-root {
@@ -1061,6 +1070,18 @@
         .cron-status-badge.cron-st-na { background:var(--cron-na-bg); color:var(--cron-na-text); }
         .cron-loading, .cron-error { padding:40px 0; text-align:center; color:var(--cron-text-dim); font-size:13px; }
         .cron-error { color:var(--cron-danger); }
+        /* Destaque com borda vermelha dos itens em atraso ao selecionar os cards
+           "Etapas atrasadas" (etapas vencidas) ou "Entregas atrasadas" (Entrega Final vencida) */
+        .cron-root.cron-foco-etapas .cron-table-wrap tbody td.cron-stage-late:not(.cron-entrega-final),
+        .cron-root.cron-foco-entregas .cron-table-wrap tbody td.cron-entrega-final.cron-stage-late {
+            box-shadow: inset 0 0 0 2px var(--cron-danger);
+            background: var(--cron-danger-bg) !important;
+            border-radius: 4px;
+        }
+        .cron-root.cron-foco-etapas .cron-table-wrap tbody tr.cron-row-late td:first-child,
+        .cron-root.cron-foco-entregas .cron-table-wrap tbody tr.cron-row-late td:first-child {
+            box-shadow: inset 3px 0 0 var(--cron-danger);
+        }
 
         /* ===== Botão "Gerar Relatório" (abre relatório por etapa em nova aba) ===== */
         .cron-report-btn {
@@ -1542,6 +1563,77 @@
         #mecal-app-root @page { size: landscape; margin: 10mm; }
         @media print {#mecal-app-root { background-color: #FFFFFF !important; color: #000000 !important; }#mecal-app-root header { display: flex !important; background-color: var(--moreno-black) !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }#mecal-app-root .kpi-box, #mecal-app-root .header-chart-box { background-color: var(--card-dark) !important; border: 1px solid #2D2D35 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }#mecal-app-root .control-panel, #mecal-app-root .navigation-tabs, #mecal-app-root .search-area, #mecal-app-root #containerFiltrosCarteira { display: none !important; }#mecal-app-root .recurso-bloco { border: 1px solid #CBD5E0 !important; page-break-inside: avoid; }#mecal-app-root .recurso-tarja { background-color: #1A1A1B !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }#mecal-app-root .kanban-card.status-finalizado { background-color: #DEF7EC !important; color: #03543F !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
     
+    
+        /* ------------------------------------------------------------------ */
+        /* Aba "Relatório Gerencial Entressafra" (fonte: aba BaseCurvaS)       */
+        /* Classes com prefixo ge- para não colidir com o restante do módulo.  */
+        /* ------------------------------------------------------------------ */
+        #mecal-app-root .ge-wrap { --ge-nova:#1F5FBF; --ge-refr:#E07B00; --ge-outros:#7C8799; --ge-ok:#2E8B57; --ge-warn:#D9A100; --ge-crit:#D62828; --ge-line:#E2E8F0; --ge-line2:#EDF1F5; --ge-muted:#8A94A6; --ge-text:#4B5563; --ge-ink:#111827; display:flex; flex-direction:column; gap:18px; font-variant-numeric:tabular-nums; }
+        #mecal-app-root .ge-wrap .curva-s-card { margin-bottom:0; }
+        #mecal-app-root .ge-meta { font-size:12px; color:var(--ge-text); text-align:right; line-height:1.6; }
+        #mecal-app-root .ge-meta b { color:var(--ge-ink); }
+        #mecal-app-root .ge-filters { display:flex; flex-wrap:wrap; gap:14px 18px; align-items:flex-end; }
+        #mecal-app-root .ge-fgroup { display:flex; flex-direction:column; gap:5px; }
+        #mecal-app-root .ge-fgroup > label { font-size:11px; font-weight:700; color:var(--ge-muted); text-transform:uppercase; letter-spacing:.5px; }
+        #mecal-app-root .ge-seg { display:flex; border:1px solid var(--ge-line); border-radius:8px; overflow:hidden; }
+        #mecal-app-root .ge-seg button { border:0; background:#fff; padding:8px 13px; font-size:12.5px; font-weight:600; color:var(--ge-text); cursor:pointer; border-right:1px solid var(--ge-line); font-family:inherit; }
+        #mecal-app-root .ge-seg button:last-child { border-right:0; }
+        #mecal-app-root .ge-seg button.active { background:#1A1A1B; color:#fff; }
+        #mecal-app-root .ge-filters select { border:1px solid var(--ge-line); border-radius:8px; padding:7px 10px; height:36px; font-size:12.5px; font-weight:600; color:var(--ge-ink); background:#fff; min-width:150px; max-width:260px; font-family:inherit; }
+        #mecal-app-root .ge-chk { display:flex; align-items:center; gap:7px; font-size:12px; color:var(--ge-text); padding-bottom:9px; cursor:pointer; }
+        #mecal-app-root .ge-btn { border:1px solid var(--ge-line); background:#fff; border-radius:8px; height:36px; padding:0 13px; font-size:12.5px; font-weight:600; color:var(--ge-text); cursor:pointer; font-family:inherit; }
+        #mecal-app-root .ge-btn:hover { background:#F8FAFC; }
+        #mecal-app-root .ge-active { width:100%; font-size:11.5px; color:var(--ge-muted); }
+        #mecal-app-root .ge-active b { color:var(--ge-ink); font-weight:600; }
+        #mecal-app-root .ge-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+        #mecal-app-root .ge-kpi { background:#fff; border:1px solid var(--ge-line); border-left:4px solid var(--ge-muted); border-radius:10px; padding:15px 18px; }
+        #mecal-app-root .ge-kpi .lbl { font-size:11px; font-weight:700; color:var(--ge-muted); text-transform:uppercase; letter-spacing:.5px; }
+        #mecal-app-root .ge-kpi .val { font-size:30px; font-weight:800; margin-top:6px; line-height:1.1; color:var(--ge-ink); }
+        #mecal-app-root .ge-kpi .foot { font-size:11.5px; color:var(--ge-text); margin-top:5px; }
+        #mecal-app-root .ge-kpi.k-prev { border-left-color:#334155; }
+        #mecal-app-root .ge-kpi.k-conc { border-left-color:var(--ge-ok); } #mecal-app-root .ge-kpi.k-conc .val { color:var(--ge-ok); }
+        #mecal-app-root .ge-kpi.k-pend { border-left-color:var(--ge-warn); }
+        #mecal-app-root .ge-kpi.k-pct { border-left-color:var(--moreno-red); }
+        #mecal-app-root .ge-bar { height:7px; background:var(--ge-line2); border-radius:4px; overflow:hidden; margin-top:9px; }
+        #mecal-app-root .ge-bar > span { display:block; height:100%; border-radius:4px; }
+        #mecal-app-root .ge-cmp { display:grid; grid-template-columns:repeat(var(--cmpcols,2),1fr); gap:14px; }
+        #mecal-app-root .ge-cmpcard { background:#fff; border:1px solid var(--ge-line); border-radius:10px; padding:15px 18px; cursor:pointer; transition:opacity .15s, box-shadow .15s; }
+        #mecal-app-root .ge-cmpcard:hover { box-shadow:0 2px 10px rgba(0,0,0,.06); }
+        #mecal-app-root .ge-cmpcard.dim { opacity:.4; }
+        #mecal-app-root .ge-cmpcard .hd { display:flex; justify-content:space-between; align-items:baseline; }
+        #mecal-app-root .ge-cmpcard .ttl { font-weight:700; font-size:13px; display:flex; align-items:center; gap:8px; color:var(--ge-ink); }
+        #mecal-app-root .ge-dot { width:10px; height:10px; border-radius:3px; display:inline-block; }
+        #mecal-app-root .ge-cmpcard .pct { font-size:26px; font-weight:800; }
+        #mecal-app-root .ge-cmpcard .nums { display:flex; gap:18px; margin-top:6px; font-size:11.5px; color:var(--ge-text); flex-wrap:wrap; }
+        #mecal-app-root .ge-cmpcard .nums b { color:var(--ge-ink); }
+        #mecal-app-root .ge-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        #mecal-app-root .ge-grid2.single { grid-template-columns:1fr; }
+        #mecal-app-root .ge-panel.hidden { display:none; }
+        #mecal-app-root .ge-panel h3 { font-size:14px; font-weight:700; margin:0; color:var(--ge-ink); }
+        #mecal-app-root .ge-panel .desc { font-size:11.5px; color:var(--ge-muted); margin-top:3px; }
+        #mecal-app-root .ge-panel .hd { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+        #mecal-app-root .ge-legend { display:flex; gap:14px; font-size:11px; color:var(--ge-text); flex-wrap:wrap; }
+        #mecal-app-root .ge-legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+        #mecal-app-root .ge-chartbox { position:relative; }
+        #mecal-app-root .ge-tablewrap { overflow:auto; max-height:620px; }
+        #mecal-app-root .ge-table { width:100%; border-collapse:collapse; font-size:12.5px; }
+        #mecal-app-root .ge-table th { background:#F8FAFC; color:var(--ge-muted); font-size:10.5px; text-transform:uppercase; letter-spacing:.4px; font-weight:700; text-align:left; padding:9px 10px; border-bottom:1px solid var(--ge-line); white-space:nowrap; position:sticky; top:0; z-index:1; }
+        #mecal-app-root .ge-table td { padding:7px 10px; border-bottom:1px solid var(--ge-line2); white-space:nowrap; color:var(--ge-ink); }
+        #mecal-app-root .ge-table .num { text-align:right; }
+        #mecal-app-root .ge-table tr.clk { cursor:pointer; }
+        #mecal-app-root .ge-table tr.clk:hover td { background:#F8FAFC; }
+        #mecal-app-root .ge-table tr.sep td { background:#F3F5F8; color:var(--ge-muted); font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; padding:6px 10px; }
+        #mecal-app-root .ge-table tr.cat td { background:#F8FAFC; font-weight:700; font-size:11.5px; padding:8px 10px; border-top:1px solid var(--ge-line); }
+        #mecal-app-root .ge-table tr.tot td { font-weight:700; border-top:2px solid var(--ge-line); background:#FAFBFC; }
+        #mecal-app-root .ge-table tr.sel td { background:#FFF5F5; }
+        #mecal-app-root .ge-pbar { display:flex; align-items:center; gap:8px; min-width:150px; }
+        #mecal-app-root .ge-pbar .ge-bar { flex:1; margin:0; height:8px; }
+        #mecal-app-root .ge-pbar b { width:48px; text-align:right; }
+        #mecal-app-root .ge-muted { color:var(--ge-muted); }
+        #mecal-app-root .ge-tag { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:9px; background:#FDECEC; color:var(--ge-crit); }
+        #mecal-app-root .ge-empty { padding:40px; text-align:center; color:var(--ge-muted); }
+        #mecal-app-root .ge-foot { font-size:11px; color:var(--ge-muted); text-align:center; }
+        @media (max-width:1200px) { #mecal-app-root .ge-kpis { grid-template-columns:repeat(2,1fr); } #mecal-app-root .ge-grid2 { grid-template-columns:1fr; } }
     </style>
 </head>
 <body>
@@ -1755,8 +1847,8 @@
     <div id="containerFiltrosCarteira" class="filters-carteira-grid" style="display: none;"></div>
 
     <div class="navigation-tabs">
-        <button id="navRelProg" class="nav-btn active" onclick="MECAL.TrocarAba('REL_PROG')"><i class="fa-solid fa-file-lines"></i> 1. Programação</button>
-        <button id="navCurvaS" class="nav-btn" onclick="MECAL.TrocarAba('CURVA_S')"><i class="fa-solid fa-chart-line"></i> 2. Curva "S" Entressafra</button>
+        <button id="navCurvaS" class="nav-btn active" onclick="MECAL.TrocarAba('CURVA_S')"><i class="fa-solid fa-chart-line"></i> Curva "S" Entressafra</button>
+        <button id="navRelGer" class="nav-btn" onclick="MECAL.TrocarAba('REL_GER')"><i class="fa-solid fa-chart-column"></i> Relatório Gerencial Entressafra</button>
     </div>
 
     <div class="search-area" id="wrapFiltroRecursoMatriz" style="display: none;">
@@ -1799,7 +1891,7 @@
         </div>
         <div class="statusbar-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-            Origem: <span id="statusbar-fonte">dados.xlsx</span>
+            Origem: <span id="statusbar-fonte">carteira_pcp.xlsx</span>
         </div>
         <div class="statusbar-item statusbar-version">Carteira Produção · Fundição Moreno © 2025</div>
     </div>
@@ -1809,8 +1901,206 @@
         // Segunda planilha, específica da Carteira Fundidos A/E (Camisas, Rodetes, Bagaceiras,
         // Pentes, Componentes Diversos). Carregada junto com o botão Sincronizar, mas de forma
         // não-bloqueante: se ainda não existir no repositório, o restante do app continua normal.
-        const NOME_DO_ARQUIVO_EXCEL_FUNDIDOS_AE = './Controle Fundido AE.xlsx';
+        // Tenta os nomes na ordem: a planilha unificada (uma aba "Carteira Unificada" com a coluna
+        // "Categoria") e, por compatibilidade, o arquivo antigo com uma aba por categoria.
+        const ARQUIVOS_FUNDIDOS_AE = ['./Controle_Fundido_AE_Unificado.xlsx', './Controle Fundido AE Unificado.xlsx', './Controle Fundido AE.xlsx'];
+        const NOME_DO_ARQUIVO_EXCEL_FUNDIDOS_AE = ARQUIVOS_FUNDIDOS_AE[0];
+        // Acha a linha do cabeçalho (a que contém "O.S.") nas primeiras linhas da aba —
+        // o arquivo antigo tem uma linha de título antes; o unificado começa direto no cabeçalho.
+        function faeLinhaCabecalho(sheet) {
+            const linhas = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' }).slice(0, 6);
+            const i = linhas.findIndex(l => l.some(c => ['O.S.', 'OS', 'Nº O.S.', 'N° O.S.'].includes(String(c).trim())));
+            return i < 0 ? 0 : i;
+        }
         let abasPlanilhaFundidosAE = {};
+
+        // ===================== CARTEIRA PCP (carteira_pcp.xlsx) =====================
+        // Base principal da Carteira Geral: o arquivo exportado pelo botão "Excel" da
+        // Carteira PCP, salvo nesta mesma pasta com o nome fixo "carteira_pcp.xlsx".
+        // Abas usadas: "Carteira" (um item por linha) e "Etapas" (roteiro de cada item).
+        // As colunas são lidas pelo NOME do cabeçalho (não pela posição), então mudar a
+        // ordem das colunas na exportação não quebra o painel.
+        const NOME_DO_ARQUIVO_CARTEIRA_PCP = './carteira_pcp.xlsx';
+        let CARTEIRA_PCP_OK = false;
+        let carteiraPcpLinhas = [];          // linhas cruas da aba "Carteira"
+        let carteiraPcpEtapasPorId = {};     // ID do item -> [{texto, concluida, emAndamento}]
+        let carteiraPcpPVs = new Set();      // PVs presentes na Carteira PCP (modo híbrido)
+
+        // Chave do pedido para o modo híbrido: só os dígitos, sem zeros à esquerda
+        // (1027, "1027", "01027" -> "1027").
+        function pcpChavePV(pv) {
+            const dig = String(pv == null ? '' : pv).replace(/\D/g, '');
+            return dig ? String(parseInt(dig, 10)) : String(pv || '').trim().toUpperCase();
+        }
+
+        // Data de uma célula da exportação -> Date à meia-noite local (ou null).
+        // Arredonda para o dia mais próximo: o leitor de Excel às vezes devolve a data com
+        // alguns segundos sobrando/faltando (ex.: 23:59:32 do dia anterior).
+        function pcpData(v) {
+            if (v === null || v === undefined || v === '') return null;
+            let d = null;
+            if (v instanceof Date && !isNaN(v)) d = v;
+            else if (typeof v === 'number' && v > 20000 && v < 80000) d = new Date((v - 25569) * 86400000);
+            else {
+                const s = String(v).trim();
+                let g;
+                if ((g = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+g[1], +g[2] - 1, +g[3]);
+                if ((g = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))) { let a = +g[3]; if (a < 100) a += 2000; return new Date(a, +g[2] - 1, +g[1]); }
+                return null;
+            }
+            const t = new Date(d.getTime() + 12 * 3600000);
+            return new Date(t.getFullYear(), t.getMonth(), t.getDate());
+        }
+
+        function pcpSim(v) { return normalizarTextoParaFiltro(v) === 'SIM'; }
+
+        // Nome de categoria da Carteira PCP -> mesma chave usada pelo dados.xlsx, para que
+        // o filtro de Categoria junte as duas origens durante a migração.
+        const PCP_CATEGORIA_EQUIV = { 'BAGACEIRA': 'BAGACEIRAS', 'PENTE': 'PENTES', 'RODETE': 'RODETES' };
+        function pcpCategoria(cat) {
+            const norm = String(cat || '').trim().toUpperCase();
+            if (!norm) return { tipo: 'SEM CATEGORIA', label: 'Sem categoria' };
+            const tipo = PCP_CATEGORIA_EQUIV[normalizarTextoParaFiltro(norm)] || norm;
+            const conhecida = RELATORIO_CATEGORIAS.find(c => c.tipo === tipo);
+            const label = conhecida ? conhecida.label
+                : norm.toLowerCase().replace(/(^|\s)(\S)/g, (m, e, c) => e + c.toUpperCase()).replace(/\bRp\b/, 'RP');
+            return { tipo, label };
+        }
+
+        async function carregarCarteiraPCP() {
+            CARTEIRA_PCP_OK = false;
+            carteiraPcpLinhas = [];
+            carteiraPcpEtapasPorId = {};
+            carteiraPcpPVs = new Set();
+            try {
+                const resp = await fetch(NOME_DO_ARQUIVO_CARTEIRA_PCP + '?v=' + Date.now());
+                if (!resp.ok) throw new Error('arquivo não encontrado (HTTP ' + resp.status + ')');
+                const wb = XLSX.read(new Uint8Array(await resp.arrayBuffer()), { type: 'array', cellDates: true });
+                const nomeAba = (alvo) => wb.SheetNames.find(n => normalizarTextoParaFiltro(n) === alvo);
+                const abaCarteira = nomeAba('CARTEIRA');
+                if (!abaCarteira) throw new Error('aba "Carteira" não encontrada na planilha');
+                const abaEtapas = nomeAba('ETAPAS');
+
+                carteiraPcpLinhas = XLSX.utils.sheet_to_json(wb.Sheets[abaCarteira], { defval: '' })
+                    .filter(l => String(buscarValor(l, 'PV-PS')).trim() || String(buscarValor(l, 'DESCRIÇÃO')).trim());
+
+                const etapasCruas = abaEtapas ? XLSX.utils.sheet_to_json(wb.Sheets[abaEtapas], { defval: '' }) : [];
+                const porId = {};
+                etapasCruas.forEach(e => {
+                    const id = String(buscarValor(e, 'ID ITEM')).trim();
+                    const texto = String(buscarValor(e, 'ETAPA')).trim();
+                    const st = normalizarTextoParaFiltro(buscarValor(e, 'STATUS'));
+                    if (!id || !texto || st === 'NAO APLICAR') return;
+                    (porId[id] = porId[id] || []).push({
+                        ordem: parseFloat(buscarValor(e, 'ORDEM')) || 0,
+                        texto,
+                        concluida: st === 'CONCLUIDO',
+                        emAndamento: st === 'ANDAMENTO' || st === 'EM ANDAMENTO'
+                    });
+                });
+                Object.values(porId).forEach(lista => lista.sort((a, b) => a.ordem - b.ordem));
+                carteiraPcpEtapasPorId = porId;
+
+                carteiraPcpLinhas.forEach(l => carteiraPcpPVs.add(pcpChavePV(buscarValor(l, 'PV-PS'))));
+                CARTEIRA_PCP_OK = true;
+            } catch (err) {
+                console.warn('Carteira PCP: ' + err.message);
+                mostrarToast('Aviso: "carteira_pcp.xlsx" não carregado (' + err.message + ') — Carteira Geral usando só o dados.xlsx.', true);
+            }
+        }
+
+        // Converte uma linha da aba "Carteira" no mesmo registro que a Carteira Geral usa.
+        // Regras de situação (iguais às da Carteira PCP):
+        //   Ag. Fundido  = Fundição "SIM" e sem Lib. Fundição
+        //   Ag. Desenho  = Desenho "SIM" e sem Lib. Desenho
+        //   Ag. MP       = Matéria-prima "SIM" e sem Receb. MP
+        //   Expedido     = todas as etapas concluídas (a última é sempre "expedição")
+        //   Ag. Coleta   = só falta a expedição, sem pendência de fundido/desenho/MP
+        //   Em Produção  = alguma etapa concluída/em andamento, sem pendências
+        //   Liberado     = sem pendências (inclui Em Produção, como no painel antigo)
+        function pcpMontarRegistro(l, hoje) {
+            const pv = String(buscarValor(l, 'PV-PS')).trim();
+            const cliente = String(buscarValor(l, 'CLIENTE')).trim();
+            const descricao = String(buscarValor(l, 'DESCRIÇÃO')).trim();
+            if (!pv && !cliente && !descricao) return null;
+
+            const id = String(buscarValor(l, 'ID')).trim();
+            const etapas = carteiraPcpEtapasPorId[id] || [];
+
+            const libFund = pcpData(buscarValor(l, 'LIB. FUNDIÇÃO'));
+            const libDes = pcpData(buscarValor(l, 'LIB. DESENHO'));
+            const recebMp = pcpData(buscarValor(l, 'RECEB. MP'));
+            const fundSim = pcpSim(buscarValor(l, 'FUNDIÇÃO'));
+            const desSim = pcpSim(buscarValor(l, 'DESENHO'));
+            const mpSim = pcpSim(buscarValor(l, 'MATÉRIA PRIMA'));
+
+            const isAgFundido = fundSim && !libFund;
+            const isAgDesenho = desSim && !libDes;
+            const isAgMP = mpSim && !recebMp;
+            const pendente = isAgFundido || isAgDesenho || isAgMP;
+
+            const ehExpedicao = (e) => normalizarTextoParaFiltro(e.texto).startsWith('EXPED');
+            const naoConcluidas = etapas.filter(e => !e.concluida);
+            const isExpedido = etapas.length > 0 && naoConcluidas.length === 0;
+            const isAgColeta = !isExpedido && !pendente && etapas.some(e => e.concluida)
+                && naoConcluidas.length > 0 && naoConcluidas.every(ehExpedicao);
+            const isEmProducao = !isExpedido && !isAgColeta && !pendente
+                && etapas.some(e => e.concluida || e.emAndamento);
+            const isLiberado = !pendente && !isExpedido && !isAgColeta;
+
+            let statusTxt;
+            if (isExpedido) statusTxt = 'EXPEDIDO';
+            else if (isAgColeta) statusTxt = 'AG. COLETAR';
+            else if (pendente) statusTxt = [isAgFundido && 'AG. FUNDIDO', isAgMP && 'AG. MP', isAgDesenho && 'AG. DESENHO'].filter(Boolean).join(' / ');
+            else if (isEmProducao) statusTxt = 'EM PRODUÇÃO';
+            else statusTxt = 'LIBERADO';
+
+            const pzFundidoObj = fundSim ? pcpData(buscarValor(l, 'PRAZO FUNDIÇÃO')) : null;
+            const pzEntregaObj = pcpData(buscarValor(l, 'PRAZO ENTREGA'));
+            const prazoDesObj = pcpData(buscarValor(l, 'PRAZO DESENHO'));
+            const fmt = (d) => d ? formatarDataExcel(d).stringLegivel : '';
+
+            let isAtrasado = false, isProximaEntrega = false;
+            if (pzEntregaObj && !isExpedido && !isAgColeta) {
+                const diff = Math.round((pzEntregaObj - hoje) / 86400000);
+                if (diff < 0) isAtrasado = true;
+                else if (diff <= 15) isProximaEntrega = true;
+            }
+
+            const cat = pcpCategoria(buscarValor(l, 'CATEGORIA'));
+            const nrEixo = String(buscarValor(l, 'Nº EIXO')).trim();
+            const seqFund = String(buscarValor(l, 'SEQ. FUNDIDO')).trim();
+
+            return {
+                pv, item: String(buscarValor(l, 'ITEM')).trim(), cliente, descricao,
+                qtd: parseInt(buscarValor(l, 'QTD')) || 1,
+                peca: String(buscarValor(l, 'OS FUNDIÇÃO')).trim(),
+                seq: nrEixo || seqFund,
+                des: !desSim ? '—' : (libDes ? 'OK' : 'AG'),
+                pzFundidoStr: fundSim ? fmt(pzFundidoObj) : 'N/A', pzFundidoObj,
+                pzEntregaStr: fmt(pzEntregaObj), pzEntregaObj,
+                desenhoPrevisaoStr: !desSim ? '—' : (libDes ? 'OK' : fmt(prazoDesObj)),
+                desenhoPrevisaoObj: (desSim && !libDes) ? prazoDesObj : null,
+                statusTxt, statusNorm: normalizarTextoParaFiltro(statusTxt),
+                categoria: cat.tipo, categoriaLabel: cat.label,
+                isAtrasado, isProximaEntrega, isLiberado, isExpedido, isAgFundido, isAgColeta,
+                isAgLaudo: false, isAgDesenho, isAgMP, isEmProducao,
+                etapas, recursosTexto: etapas.map(e => e.texto).join(' / '),
+                observacao: String(buscarValor(l, 'OBS PCP')).trim(),
+                origem: 'Carteira PCP'
+            };
+        }
+
+        // Rodapé: mostra de onde vieram os itens da Carteira Geral.
+        function relatorioAtualizarOrigemStatusbar() {
+            const el = document.getElementById('statusbar-fonte');
+            if (!el) return;
+            const nPcp = relatorioDadosCompletos.filter(r => r.origem === 'Carteira PCP').length;
+            const nDados = relatorioDadosCompletos.length - nPcp;
+            if (CARTEIRA_PCP_OK && nDados > 0) el.textContent = `carteira_pcp.xlsx (${nPcp}) + dados.xlsx (${nDados} de pedidos ainda não migrados)`;
+            else if (CARTEIRA_PCP_OK) el.textContent = `carteira_pcp.xlsx (${nPcp} itens)`;
+            else el.textContent = `dados.xlsx (${nDados} itens)`;
+        }
 
         let abasPlanilha = {};
         let listaOriginalVálida = [];
@@ -1867,21 +2157,32 @@
             statusScreen.style.display = 'flex';
             document.getElementById('status-title').textContent = 'Sincronizando banco de dados...';
             document.getElementById('status-title').style.color = '';
-            document.getElementById('status-desc').textContent = 'Lendo a planilha dados.xlsx no servidor...';
+            document.getElementById('status-desc').textContent = 'Lendo carteira_pcp.xlsx e dados.xlsx no servidor...';
 
             try {
-                const response = await fetch(NOME_DO_ARQUIVO_EXCEL + '?v=' + Date.now());
-                if (!response.ok) throw new Error(`Arquivo não encontrado (HTTP ${response.status})`);
+                // 1) Base principal da Carteira Geral: exportação Excel da Carteira PCP.
+                await carregarCarteiraPCP();
 
-                const arrayBuffer = await response.arrayBuffer();
-                const workbook = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array', cellDates: true, cellHTML: true, cellStyles: true });
+                // 2) dados.xlsx: complementa só os pedidos que ainda NÃO estão na Carteira PCP
+                //    (modo híbrido, enquanto a migração não termina). Se não existir e a
+                //    Carteira PCP carregou, o app segue normalmente só com ela.
+                let workbook = null;
+                try {
+                    const response = await fetch(NOME_DO_ARQUIVO_EXCEL + '?v=' + Date.now());
+                    if (!response.ok) throw new Error(`Arquivo não encontrado (HTTP ${response.status})`);
+                    const arrayBuffer = await response.arrayBuffer();
+                    workbook = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array', cellDates: true, cellHTML: true, cellStyles: true });
+                } catch (erroDados) {
+                    if (!CARTEIRA_PCP_OK) throw erroDados;
+                    console.warn('dados.xlsx não carregado — Carteira Geral usando só a Carteira PCP.', erroDados);
+                }
                 abasPlanilha = {};
                 reformaDiversasEtapasOPPorIndice = [];
                 pentesEtapasOPPorIndice = [];
                 rodetesNovosEtapasOPPorIndice = [];
                 bagaceirasEtapasOPPorIndice = [];
                 carteiraEtapasOPPorIndice = [];
-                workbook.SheetNames.forEach(name => {
+                (workbook ? workbook.SheetNames : []).forEach(name => {
                     const chaveAba = normalizarTextoParaFiltro(name);
                     // blankrows:true garante que a ordem/índice das linhas retornadas seja sempre
                     // a mesma da varredura bruta de células abaixo, permitindo alinhar as colunas
@@ -1928,24 +2229,29 @@
                 // Segunda planilha (Carteira Fundidos A/E) — carregada em paralelo ao sync
                 // principal, porém sem travar o restante do app caso ainda não exista no servidor.
                 try {
-                    const responseFAE = await fetch(NOME_DO_ARQUIVO_EXCEL_FUNDIDOS_AE + '?v=' + Date.now());
-                    if (responseFAE.ok) {
+                    let responseFAE = null;
+                    for (const nomeArq of ARQUIVOS_FUNDIDOS_AE) {
+                        const r = await fetch(encodeURI(nomeArq) + '?v=' + Date.now());
+                        if (r.ok) { responseFAE = r; console.info('Carteira Fundidos AE: lido ' + nomeArq); break; }
+                    }
+                    if (responseFAE) {
                         const arrayBufferFAE = await responseFAE.arrayBuffer();
                         const workbookFAE = XLSX.read(new Uint8Array(arrayBufferFAE), { type: 'array', cellDates: true });
                         abasPlanilhaFundidosAE = {};
                         workbookFAE.SheetNames.forEach(name => {
                             // A planilha tem uma linha de título ("CARTEIRA AÇÚCAR E ETANOL") antes
                             // do cabeçalho real das colunas, então o cabeçalho de fato começa na 2ª linha.
-                            abasPlanilhaFundidosAE[normalizarTextoParaFiltro(name)] = XLSX.utils.sheet_to_json(workbookFAE.Sheets[name], { defval: "", blankrows: true, range: 1 });
+                            const sh = workbookFAE.Sheets[name];
+                            abasPlanilhaFundidosAE[normalizarTextoParaFiltro(name)] = XLSX.utils.sheet_to_json(sh, { defval: "", blankrows: true, range: faeLinhaCabecalho(sh) });
                         });
                         faeCarregarRegistros();
                     } else {
-                        console.warn('Carteira Fundidos AE: arquivo não encontrado no servidor (HTTP ' + responseFAE.status + ').');
-                        mostrarToast('Aviso: "Controle Fundido AE.xlsx" não encontrado na pasta do servidor — Carteira Fundidos A/E não foi atualizada.', true);
+                        console.warn('Carteira Fundidos AE: nenhum destes arquivos foi encontrado: ' + ARQUIVOS_FUNDIDOS_AE.join(', '));
+                        mostrarToast('Aviso: "Controle_Fundido_AE_Unificado.xlsx" não encontrado na pasta do servidor — Carteira Fundidos A/E não foi atualizada.', true);
                     }
                 } catch (errorFAE) {
                     console.warn('Carteira Fundidos AE: falha ao carregar a segunda planilha.', errorFAE);
-                    mostrarToast('Aviso: falha ao ler "Controle Fundido AE.xlsx" — Carteira Fundidos A/E não foi atualizada.', true);
+                    mostrarToast('Aviso: falha ao ler "Controle_Fundido_AE_Unificado.xlsx" — Carteira Fundidos A/E não foi atualizada.', true);
                 }
 
                 document.getElementById('sub-navigation-strip').classList.remove('hidden-initially');
@@ -1962,7 +2268,7 @@
                 document.getElementById('status-title').textContent = 'Erro ao carregar os dados';
                 document.getElementById('status-title').style.color = '#ef4444';
                 document.getElementById('status-desc').innerHTML =
-                    `Não foi possível acessar <b>${NOME_DO_ARQUIVO_EXCEL}</b>.<br><br>
+                    `Não foi possível acessar <b>${NOME_DO_ARQUIVO_CARTEIRA_PCP}</b> nem <b>${NOME_DO_ARQUIVO_EXCEL}</b>.<br><br>
                      Verifique se o arquivo foi enviado corretamente ao servidor.<br><br>
                      <small style="color:var(--text-3)">${error.message}</small>`;
                 mostrarToast("Erro na sincronização", true);
@@ -2039,7 +2345,7 @@
 
             // Açúcar e Álcool abre direto na Carteira Geral / Vendas Industriais abre direto na Carteira Diversos
             const autoAbrirPorAba = { 'acucar': 'CARTEIRA GERAL' };
-            if (autoAbrirPorAba[tabId] && Object.keys(abasPlanilha).length > 0) {
+            if (autoAbrirPorAba[tabId] && (Object.keys(abasPlanilha).length > 0 || CARTEIRA_PCP_OK)) {
                 const linkAuto = document.querySelector(`[data-tipo="${autoAbrirPorAba[tabId]}"]`);
                 if (linkAuto) {
                     document.getElementById('status-screen').style.display = 'none';
@@ -2050,7 +2356,7 @@
 
             const telaStatus = document.getElementById('status-screen');
             telaStatus.style.display = 'flex';
-            if (Object.keys(abasPlanilha).length > 0) {
+            if (Object.keys(abasPlanilha).length > 0 || CARTEIRA_PCP_OK) {
                 document.getElementById('status-title').textContent = 'Módulo: ' + nomeDepartamento;
                 document.getElementById('status-title').style.color = '';
                 document.getElementById('status-desc').textContent = 'Selecione uma opção no submenu acima para visualizar os dados.';
@@ -2625,7 +2931,8 @@
                 const vals = cronRowValues(clientDisplay, item);
                 const status = cronClassify(item.entrega_final, item.entrega_final_done).type;
                 const rowCls = (status === 'overdue' || status === 'urgent') ? `cron-st-${status}` : '';
-                tbody += `<tr class="${rowCls}" id="cron-row-${w.rid}">` + cols.map(c => cronCellHtml(c.key, vals[c.key], item)).join('') + '</tr>';
+                const lateCls = (cronCurrentFilter === 'STAGE_LATE' && cronItemHasOverdueStage(item)) || (cronCurrentFilter === 'overdue' && status === 'overdue') ? ' cron-row-late' : '';
+                tbody += `<tr class="${rowCls}${lateCls}" id="cron-row-${w.rid}">` + cols.map(c => cronCellHtml(c.key, vals[c.key], item)).join('') + '</tr>';
             });
             tbody += '</tbody>';
 
@@ -2658,6 +2965,11 @@
         }
 
         function cronRenderAll(){
+            const raiz = document.querySelector('.cron-root');
+            if(raiz){
+                raiz.classList.toggle('cron-foco-etapas', cronCurrentFilter === 'STAGE_LATE');
+                raiz.classList.toggle('cron-foco-entregas', cronCurrentFilter === 'overdue');
+            }
             cronRenderTabs();
             cronRenderKPIs();
             cronRenderSheets();
@@ -2712,7 +3024,8 @@
                         const days = cronDaysDiff(raw);
                         const bucket = cronReportBucket(days);
                         if(!bucket) return;
-                        secoes[s.key][bucket].push({clientDisplay, descricao:item.descricao, date:raw, days});
+                        const eixoTxt = (item.eixo === null || item.eixo === undefined || String(item.eixo).trim() === '' || String(item.eixo).trim() === '-') ? '' : String(item.eixo).trim();
+                        secoes[s.key][bucket].push({clientDisplay, descricao:item.descricao, eixo:eixoTxt, date:raw, days});
                     });
                 });
             });
@@ -2731,7 +3044,7 @@
             CRON_ETAPA_SECOES.forEach(s => {
                 CRON_FAIXAS.forEach(f => {
                     (secoes[s.key][f.key] || []).forEach(t => {
-                        tasks.push({ etapaKey:s.key, faixaKey:f.key, clientDisplay:t.clientDisplay, descricao:t.descricao, date:t.date, days:t.days });
+                        tasks.push({ etapaKey:s.key, faixaKey:f.key, clientDisplay:t.clientDisplay, descricao:t.descricao, eixo:t.eixo, date:t.date, days:t.days });
                     });
                 });
             });
@@ -2781,6 +3094,7 @@
   .item-linha { padding:2px 0 2px 14px; font-size:12px; }
   .item-linha .cli { font-weight:700; }
   .item-linha .dias { font-weight:700; }
+  .item-linha .eixo { font-weight:700; color:#2f6f96; }
   .faixa-bloco.atrasados .item-linha .dias { color:#a3231c; }
   .faixa-bloco.d15 .item-linha .dias { color:#a66a12; }
   .faixa-bloco.d30 .item-linha .dias { color:#7a6a12; }
@@ -2863,7 +3177,7 @@
           const list = TASKS.filter(t => t.etapaKey === s.key && t.faixaKey === f.key).sort((a,b) => a.days - b.days);
           mostrados += list.length;
           const itemsHtml = list.length
-            ? list.map(t => '<div class="item-linha"><span class="cli">' + t.clientDisplay + '</span> – ' + (t.descricao || '') + ' – ' + fmtDate(t.date) + ' – <span class="dias">' + diasLabel(t.days) + '</span></div>').join('')
+            ? list.map(t => '<div class="item-linha"><span class="cli">' + t.clientDisplay + '</span> – ' + (t.descricao || '') + (t.eixo ? ' – <span class="eixo">Eixo ' + t.eixo + '</span>' : '') + ' – ' + fmtDate(t.date) + ' – <span class="dias">' + diasLabel(t.days) + '</span></div>').join('')
             : '<div class="faixa-vazia">Nenhum item nesta faixa</div>';
           return '<div class="faixa-bloco ' + f.key + '"><div class="faixa-titulo">' + f.title + '</div>' + itemsHtml + '</div>';
         }).join('');
@@ -4001,13 +4315,15 @@
         ];
 
         const RELATORIO_STATUS_OPCOES = [
-            { valor: 'atraso',      label: 'Em Atraso' },
-            { valor: 'liberado',    label: 'Liberado' },
-            { valor: 'expedido',    label: 'Expedido' },
-            { valor: 'ag-fundido',  label: 'AG. Fundido' },
-            { valor: 'ag-coleta',   label: 'AG. Coleta' },
-            { valor: 'ag-laudo',    label: 'Ag. Laudo' },
-            { valor: 'ag-desenho',  label: 'Ag. Desenho' },
+            { valor: 'atraso',       label: 'Em Atraso' },
+            { valor: 'ag-fundido',   label: 'Ag. Fundido' },
+            { valor: 'ag-desenho',   label: 'Ag. Desenho' },
+            { valor: 'ag-mp',        label: 'Ag. Matéria-prima' },
+            { valor: 'liberado',     label: 'Liberado' },
+            { valor: 'em-producao',  label: 'Em Produção' },
+            { valor: 'ag-laudo',     label: 'Ag. Laudo' },
+            { valor: 'ag-coleta',    label: 'Ag. Coleta' },
+            { valor: 'expedido',     label: 'Expedido' },
         ];
 
         // Devolve o array de etapas OP1..OPn (por índice de linha) da aba Carteira — usado
@@ -4017,6 +4333,15 @@
             const excluidosAtraso = ['AG COLETAR','AG. COLETAR','AG COLETA','AG. COLETA','EXPEDIDO','EXPEDIDOS','EXPEDIDA','EXPEDIDAS','CONCLUIDO','CONCLUÍDO','PRONTA','PRONTO','PRONTAS','PRONTOS'];
             relatorioDadosCompletos = [];
 
+            // Base principal: Carteira PCP (carteira_pcp.xlsx). Os itens dela entram primeiro;
+            // do dados.xlsx entram só os pedidos (PV) que ainda não estão na Carteira PCP.
+            if (CARTEIRA_PCP_OK) {
+                carteiraPcpLinhas.forEach(l => {
+                    const reg = pcpMontarRegistro(l, hoje);
+                    if (reg) relatorioDadosCompletos.push(reg);
+                });
+            }
+
             const linhas = abasPlanilha[normalizarTextoParaFiltro("CARTEIRA")] || [];
             linhas.forEach((linha, idxLinha) => {
                 const pv        = String(buscarValor(linha,'PV')||buscarValor(linha,'O.S.')||buscarValor(linha,'OS')).trim();
@@ -4024,6 +4349,7 @@
                 const descricao = String(buscarValor(linha,'Descrição')||buscarValor(linha,'Descricao')).trim();
                 if (pv.toUpperCase()==='PV'||pv.toUpperCase()==='OS'||pv.toUpperCase()==='O.S.') return;
                 if (!pv && !cliente && !descricao) return;
+                if (CARTEIRA_PCP_OK && carteiraPcpPVs.has(pcpChavePV(pv))) return; // pedido já migrado para a Carteira PCP
 
                 const qtd = parseInt(buscarValor(linha,'Qtde')||buscarValor(linha,'Qtd')||buscarValor(linha,'Qtde.')||1)||0;
                 const pzFundidoCru = buscarValor(linha,'Prazo Fund')||buscarValor(linha,'Prazo Fundido')||buscarValor(linha,'Data Prev. Fundido');
@@ -4083,6 +4409,7 @@
                     statusTxt, statusNorm,
                     categoria: categoriaCru, categoriaLabel: catInfo ? catInfo.label : (categoriaCru || '—'),
                     isAtrasado, isProximaEntrega, isLiberado, isExpedido, isAgFundido, isAgColeta, isAgLaudo, isAgDesenho,
+                    isAgMP: false, isEmProducao: ['EM USINAGEM','USINAGEM LPB','PLAINANDO','EM ANDAMENTO'].includes(statusNorm), origem: 'dados.xlsx',
                     etapas, recursosTexto, observacao
                 });
             });
@@ -4096,6 +4423,7 @@
                 const cliente   = String(buscarValor(linha,'Cliente')).trim();
                 const descricao = String(buscarValor(linha,'Descrição')||buscarValor(linha,'Descricao')).trim();
                 if (!pv && !cliente && !descricao) return;
+                if (CARTEIRA_PCP_OK && carteiraPcpPVs.has(pcpChavePV(pv))) return; // pedido já migrado para a Carteira PCP
 
                 const qtd  = parseInt(buscarValor(linha,'Qtd')||buscarValor(linha,'Qtde')||buscarValor(linha,'Qtde.')||1)||0;
                 const nrEixo = String(buscarValor(linha,'Nº Eixo')||'').trim();
@@ -4147,6 +4475,7 @@
                     statusTxt, statusNorm,
                     categoria: 'CAMISA NOVA', categoriaLabel: 'Camisa Nova',
                     isAtrasado, isProximaEntrega, isLiberado, isExpedido, isAgFundido, isAgColeta, isAgLaudo, isAgDesenho,
+                    isAgMP: false, isEmProducao: ['EM USINAGEM','USINAGEM LPB','PLAINANDO','EM ANDAMENTO'].includes(statusNorm), origem: 'dados.xlsx',
                     etapas, recursosTexto, observacao
                 });
             });
@@ -4327,13 +4656,21 @@
             msInicializar('relatorio-filtro-cliente', clientes, [], relatorioFiltrar);
         }
 
+        // Categorias montadas a partir dos dados (a Carteira PCP pode ter categorias novas,
+        // ex.: FLANGE NOVO, EIXO NOVO, CAMISA RP), na ordem alfabética do rótulo.
         function relatorioPopularCategorias() {
-            const itens = RELATORIO_CATEGORIAS.map(c => ({ valor: c.tipo, label: c.label }));
+            const mapa = new Map();
+            relatorioDadosCompletos.forEach(r => { if (r.categoria && !mapa.has(r.categoria)) mapa.set(r.categoria, r.categoriaLabel || r.categoria); });
+            const itens = [...mapa.entries()].map(([valor, label]) => ({ valor, label }))
+                .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
             msInicializar('relatorio-filtro-categoria', itens, [], relatorioFiltrar);
         }
 
+        // Só mostra os status que existem nos dados (ex.: "Ag. Laudo" só aparece enquanto
+        // houver itens do dados.xlsx com esse status).
         function relatorioPopularStatus() {
-            msInicializar('relatorio-filtro-status', RELATORIO_STATUS_OPCOES, [], relatorioFiltrar);
+            const opcoes = RELATORIO_STATUS_OPCOES.filter(o => o.valor === 'atraso' || relatorioDadosCompletos.some(r => relatorioItemAtendeStatus(o.valor, r)));
+            msInicializar('relatorio-filtro-status', opcoes, [], relatorioFiltrar);
         }
 
         function construirTelaRelatorio() {
@@ -4342,12 +4679,13 @@
             const areaDestino = document.getElementById('custom-dashboard-area');
             areaDestino.innerHTML = '';
 
-            if (Object.keys(abasPlanilha).length === 0) {
+            if (Object.keys(abasPlanilha).length === 0 && !CARTEIRA_PCP_OK) {
                 areaDestino.innerHTML = `<div style="padding:2rem;text-align:center;color:var(--text-3)"><h2>Aguardando o carregamento da planilha...</h2></div>`;
                 return;
             }
 
             relatorioMontarDados();
+            relatorioAtualizarOrigemStatusbar();
             relatorioOrdenacao = { campo: null, dir: 1 };
             relatorioCardAtivo = 'total';
 
@@ -4452,7 +4790,8 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><polyline points="15 2 15 7 20 7"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
                                 <span class="btn-sync-label">Gerar PDF</span>
                             </button>
-                            <button class="btn-sync" style="background:#1e3a5f" onclick="relatorioAbrirPrazosNovaAba()" title="Abre relatório por coluna de prazo (Desenho, Fundido, Entrega) e faixa em nova aba">
+                            <!-- DESATIVADO TEMPORARIAMENTE: para reativar, remova "disabled", restaure o style/cursor e o title originais -->
+                            <button class="btn-sync" style="background:#1e3a5f;opacity:0.45;cursor:not-allowed;" onclick="relatorioAbrirPrazosNovaAba()" disabled title="Gerar Relatório temporariamente desativado">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
                                 <span class="btn-sync-label">Gerar Relatório</span>
                             </button>
@@ -4508,6 +4847,8 @@
                 case 'ag-coleta':   return r.isAgColeta;
                 case 'ag-laudo':    return r.isAgLaudo;
                 case 'ag-desenho':  return r.isAgDesenho;
+                case 'ag-mp':       return r.isAgMP;
+                case 'em-producao': return r.isEmProducao;
                 default:            return false;
             }
         }
@@ -4622,7 +4963,7 @@
                         obsHTML = `<button class="btn-obs-trigger" onclick="abrirModalObservacao('${txt}')" title="Ver nota">💬 Ver nota</button>`;
                     }
                     tr.innerHTML = `
-                        <td><b style="color:var(--text-1)">${escaparHTML(r.pv)||'—'}</b></td>
+                        <td style="white-space:nowrap"><b style="color:var(--text-1)">${escaparHTML(r.pv)||'—'}</b>${r.item?`<div style="font-size:0.68rem;color:var(--text-3)">item ${escaparHTML(r.item)}</div>`:''}</td>
                         <td>${escaparHTML(r.cliente)||'—'}</td>
                         <td style="color:var(--text-2)">${escaparHTML(r.descricao)||'—'}</td>
                         <td style="text-align:center;font-weight:600;color:var(--accent)">${r.qtd}</td>
@@ -6241,6 +6582,10 @@
         let faeCurrentOrigem = 'all';
         let faeSearchTerm = '';
         let faeCurrentSort = { key: 'prazoFundicaoDate', dir: 'asc' };
+        // Agrupamento da tabela da Carteira por categoria (origem). Preferência lembrada no navegador.
+        let faeGroupByCat = (() => { try { return localStorage.getItem('fae_agrupar_categoria') === '1'; } catch (e) { return false; } })();
+        const faeCollapsedGroups = new Set();
+        let faeLastRowCount = 0;
         let faeClientSearchTerm = '';
         let faeChartOrigem = 'all';
         let faeChartCliente = 'all';
@@ -6295,6 +6640,16 @@
                 { chave: 'COMP. DIVERSOS',        label: 'Comp. Diversos' },
                 { chave: 'COMP DIVERSOS',         label: 'Comp. Diversos' },
             ];
+            // Planilha unificada: separa as linhas da aba "Carteira Unificada" pela coluna Categoria,
+            // como se fossem as abas antigas (Camisas, Rodetes, ...).
+            const unificada = abasPlanilhaFundidosAE[normalizarTextoParaFiltro('Carteira Unificada')];
+            if (unificada && unificada.length) {
+                unificada.forEach(linha => {
+                    const cat = normalizarTextoParaFiltro(buscarValor(linha, 'Categoria'));
+                    if (!cat) return;
+                    (abasPlanilhaFundidosAE[cat] = abasPlanilhaFundidosAE[cat] || []).push(linha);
+                });
+            }
             const registros = [];
             const vistos = new Set();
             origensFAE.forEach(origem => {
@@ -6339,7 +6694,7 @@
             if (!faeAllRecords.length) {
                 areaDestino.innerHTML = `<div style="padding:2rem;text-align:center;color:var(--text-3)">
                     <h3 style="color:var(--text-1);margin-bottom:8px">Carteira Fundidos A/E ainda sem dados</h3>
-                    <p>Não foi possível carregar <b>Controle Fundido AE.xlsx</b>, ou a planilha ainda não foi publicada no repositório.<br>
+                    <p>Não foi possível carregar <b>Controle_Fundido_AE_Unificado.xlsx</b>, ou a planilha ainda não foi publicada no repositório.<br>
                     Clique em <b>Sincronizar</b> novamente após enviar o arquivo ao servidor.</p>
                 </div>`;
                 return;
@@ -6450,6 +6805,8 @@
                         <option value="all">Todas as origens</option>
                         ${faeOrigensUnicas.map(o => `<option value="${o}">${o}</option>`).join('')}
                     </select>
+                    <div class="fae-btn ${faeGroupByCat ? 'active' : ''}" id="faeGroupBtn" title="Agrupar a tabela por categoria (Camisas, Rodetes, Bagaceiras...)">▦ Agrupar por categoria</div>
+                    <div class="fae-btn" id="faeToggleGroupsBtn" style="display:${faeGroupByCat ? '' : 'none'}">Recolher todos</div>
                     <div class="fae-btn" id="faeClearBtn">Limpar filtros</div>
                     <div class="fae-btn" id="faePrintBtn">🖨️ Imprimir</div>
                 </div>
@@ -6478,6 +6835,20 @@
             `;
 
             document.getElementById('faePrintBtn').addEventListener('click', faePrintTable);
+            document.getElementById('faeGroupBtn').addEventListener('click', () => {
+                faeGroupByCat = !faeGroupByCat;
+                try { localStorage.setItem('fae_agrupar_categoria', faeGroupByCat ? '1' : '0'); } catch (e) {}
+                document.getElementById('faeGroupBtn').classList.toggle('active', faeGroupByCat);
+                document.getElementById('faeToggleGroupsBtn').style.display = faeGroupByCat ? '' : 'none';
+                faeRenderTable();
+            });
+            document.getElementById('faeToggleGroupsBtn').addEventListener('click', () => {
+                // Se há algum grupo aberto, recolhe todos; senão, expande todos.
+                const algumAberto = faeOrigensUnicas.some(o => !faeCollapsedGroups.has(o));
+                faeCollapsedGroups.clear();
+                if (algumAberto) faeOrigensUnicas.forEach(o => faeCollapsedGroups.add(o));
+                faeRenderTable();
+            });
             document.getElementById('faeSearchInput').value = faeSearchTerm;
             document.getElementById('faeOrigemFilter').value = faeCurrentOrigem;
 
@@ -6532,7 +6903,7 @@
             try {
                 if (!tableEl) { mostrarToast('Não foi possível localizar a tabela para impressão.', true); return; }
                 const tableClone = tableEl.cloneNode(true);
-                tableClone.querySelectorAll('.fae-arrow').forEach(el => el.remove());
+                tableClone.querySelectorAll('.fae-arrow, .fae-group-chev').forEach(el => el.remove());
 
                 const printDoc = `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -6554,6 +6925,11 @@
   .fae-badge.lib { background:#e8f8f0; color:#1f9d63; border-color:#1f9d63; }
   .fae-badge.atr { background:#fdecec; color:#d64545; border-color:#d64545; }
   .fae-origem-tag { font-size:9px; color:#555; background:#f0f1f3; padding:2px 6px; border-radius:4px; border:1px solid #ddd; }
+  tr.fae-group-row td { background:#e4e7eb !important; border:1px solid #bbb; padding:6px 7px; }
+  .fae-group-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .fae-group-name { font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.3px; }
+  .fae-group-count { font-size:10px; color:#444; }
+  .fae-group-stats { display:flex; gap:5px; margin-left:auto; }
   .print-actions { margin-bottom:14px; }
   .print-actions button { font-family: Arial, sans-serif; font-size:12px; padding:8px 16px; border-radius:6px; border:1px solid #ccc; background:#1c222c; color:#fff; cursor:pointer; }
   @media print { .print-actions { display:none; } thead { display: table-header-group; } tr { page-break-inside: avoid; } }
@@ -6582,10 +6958,11 @@
             const filtroLabel = { all: 'Todos os status', ag: 'Ag. Fundidos', lib: 'Liberados', atr: 'Atrasados' }[faeCurrentFilter] || 'Todos os status';
             const origemLabel = faeCurrentOrigem === 'all' ? 'Todas as origens' : faeCurrentOrigem;
             const buscaLabel = faeSearchTerm ? ` · Busca: "${faeSearchTerm}"` : '';
-            const qtdVisivel = document.querySelectorAll('#faeTableBody tr').length;
+            const qtdVisivel = faeLastRowCount;
+            const grupoLabel = faeGroupByCat ? ' · Agrupado por categoria' : '';
             const agora = new Date();
             const dataStr = `${String(agora.getDate()).padStart(2,'0')}/${String(agora.getMonth()+1).padStart(2,'0')}/${agora.getFullYear()} ${String(agora.getHours()).padStart(2,'0')}:${String(agora.getMinutes()).padStart(2,'0')}`;
-            const metaHtml = `Filtro: ${filtroLabel} · Origem: ${origemLabel}${buscaLabel} · ${qtdVisivel} item${qtdVisivel===1?'':'s'}<br>Impresso em ${dataStr}`;
+            const metaHtml = `Filtro: ${filtroLabel} · Origem: ${origemLabel}${buscaLabel}${grupoLabel} · ${qtdVisivel} ${qtdVisivel===1?'item':'itens'}<br>Impresso em ${dataStr}`;
             faeOpenPrintWindow('Carteira Fundidos A/E', metaHtml, document.getElementById('faeDataTable'));
         }
 
@@ -6641,11 +7018,8 @@
             });
 
             const tbody = document.getElementById('faeTableBody');
-            if (!rows.length) {
-                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text-3);padding:40px;">Nenhum item encontrado para os filtros selecionados.</td></tr>`;
-            } else {
-                tbody.innerHTML = rows.map(r => `
-                    <tr>
+            const linhaHtml = r => `
+                    <tr class="fae-data-row">
                         <td><span class="fae-origem-tag">${r.origem}</span></td>
                         <td>${r.os ?? '—'}</td>
                         <td>${r.item ?? '—'}</td>
@@ -6657,8 +7031,56 @@
                         ${faeDiasAtrasoHtml(r)}
                         <td>${faeBadgeHtml(r)}</td>
                     </tr>
-                `).join('');
+                `;
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text-3);padding:40px;">Nenhum item encontrado para os filtros selecionados.</td></tr>`;
+            } else if (faeGroupByCat) {
+                // Agrupa mantendo a ordem das categorias da planilha; dentro de cada grupo vale a ordenação escolhida.
+                const grupos = new Map();
+                faeOrigensUnicas.forEach(o => grupos.set(o, []));
+                rows.forEach(r => { if (!grupos.has(r.origem)) grupos.set(r.origem, []); grupos.get(r.origem).push(r); });
+                let html = '';
+                grupos.forEach((itens, origem) => {
+                    if (!itens.length) return;
+                    const aberto = !faeCollapsedGroups.has(origem);
+                    const nAg = itens.filter(r => r.categoria === 'ag').length;
+                    const nLib = itens.filter(r => r.categoria === 'lib').length;
+                    const nAtr = itens.filter(r => r.categoria === 'ag' && r.atrasado).length;
+                    html += `
+                    <tr class="fae-group-row ${aberto ? 'expanded' : ''}" data-origem="${escaparHTML(origem)}">
+                        <td colspan="10">
+                            <div class="fae-group-head">
+                                <span class="fae-group-chev">▶</span>
+                                <span class="fae-group-name">${escaparHTML(origem)}</span>
+                                <span class="fae-group-count">${itens.length} ${itens.length === 1 ? 'item' : 'itens'}</span>
+                                <span class="fae-group-stats">
+                                    <span class="fae-badge ag">Ag. Fundido: ${nAg}</span>
+                                    <span class="fae-badge lib">Liberado: ${nLib}</span>
+                                    ${nAtr ? `<span class="fae-badge atr">Atrasado: ${nAtr}</span>` : ''}
+                                </span>
+                            </div>
+                        </td>
+                    </tr>`;
+                    if (aberto) html += itens.map(linhaHtml).join('');
+                });
+                tbody.innerHTML = html;
+                tbody.querySelectorAll('tr.fae-group-row').forEach(tr => {
+                    tr.addEventListener('click', () => {
+                        const o = tr.dataset.origem;
+                        if (faeCollapsedGroups.has(o)) faeCollapsedGroups.delete(o); else faeCollapsedGroups.add(o);
+                        faeRenderTable();
+                    });
+                });
+            } else {
+                tbody.innerHTML = rows.map(linhaHtml).join('');
             }
+
+            const toggleBtn = document.getElementById('faeToggleGroupsBtn');
+            if (toggleBtn) {
+                const algumAberto = faeOrigensUnicas.some(o => !faeCollapsedGroups.has(o));
+                toggleBtn.textContent = algumAberto ? 'Recolher todos' : 'Expandir todos';
+            }
+            faeLastRowCount = tbody.querySelectorAll('tr.fae-data-row').length;
 
             document.getElementById('faeFooterNote').textContent = `${rows.length} de ${faeAllRecords.length} itens exibidos`;
         }
@@ -7412,7 +7834,7 @@
         let PLAN_N3 = 0;
         let MESES_ORDEM = { 'jan':1, 'fev':2, 'mar':3, 'abr':4, 'mai':5, 'jun':6, 'jul':7, 'ago':8, 'set':9, 'out':10, 'nov':11, 'dez':12 };
         
-        let layout = "REL_PROG";
+        let layout = "CURVA_S"; // aba "1. Programação" removida do menu (TabRelatorioProgramacao mantida no código, sem uso)
         let graficoAderencia = null;
         let miniGraficoAderencia = null;
         let graficoCurvaS = null;
@@ -8301,6 +8723,15 @@
             // Dashboard de Avanço Físico por Cliente — aba "% Concluída Clientes"
             ExtrairAvancoClientes(sAvancoClientes);
 
+            // Relatório Gerencial Entressafra — aba "BaseCurvaS Entressafra 2026-2027"
+            // (nome normalizado começa com "BASECURVAS"; não confunde com "CALCULOS (Base_Curva S)")
+            let sBaseGerencial = null; GE_ABA_NOME = '';
+            wb.SheetNames.forEach(n => {
+                let normName = normalizarTexto(n);
+                if (!sBaseGerencial && normName.startsWith("BASECURVAS")) { sBaseGerencial = wb.Sheets[n]; GE_ABA_NOME = n; }
+            });
+            ExtrairBaseGerencial(sBaseGerencial);
+
             // Extração CARTEIRA GERAL
             CARTEIRA_DATA = [];
             if(sCarteira) {
@@ -8509,10 +8940,331 @@
             RenderizarAtual();
         }
 
+
+        // =====================================================================
+        // Aba "Relatório Gerencial Entressafra" — fonte: aba "BaseCurvaS Entressaf 2026-2027"
+        // Somente leitura da planilha. Camisas Novas seguem a sequência de 20 operações (0 a 19)
+        // e Camisas Refrisadas a de 13 operações (1 a 13); as sequências nunca se misturam.
+        // =====================================================================
+        const GE_SEQ_N = ["RECEBIMENTO","DESMONTAGEM","LIBERAÇÃO DO FUNDIDO","LAUDO EM EIXO","FRISAMENTO (CONVENCIONAL)","FRISAMENTO (DRENAGEM)","FUROS E ROSCAS DA FACE","FURAÇÃO PARA MONT. DAS BOQUILHAS","MONTAGEM DAS BOQUILHAS","2° USINAGEM","SOLDAGEM DE BASE","SOLDAGEM DE SOBRE BASE","SOLDAGEM DE TRAVAMENTO LATERAL","SOLDAGEM DE PICOTES","SOLDAGEM DE CHAPISCO","SERVIÇO EM EIXO","BROQUEAMENTO","ENCAMISAMENTO","MONTAGEM","EXPEDIÇÃO"];
+        const GE_SEQ_R = ["RECEBIMENTO","DESMONTAGEM","LAUDO EM EIXO","GRAFITAMENTO","TORNEAR DIÂMETRO E REUSINAR FRISOS","SOLDAGEM DE BASE","SOLDAGEM DE SOBRE BASE","SOLDAGEM DE TRAVAMENTO LATERAL","SOLDAGEM DE PICOTES","SOLDAGEM DE CHAPISCO","SERVIÇO EM EIXO","MONTAGEM","EXPEDIÇÃO"];
+        const GE_SEQS = { Nova:{ ops:GE_SEQ_N, base:0 }, Refrisada:{ ops:GE_SEQ_R, base:1 } };
+        const GE_CATS = ["Nova","Refrisada","Outros"];
+        const GE_CAT_NOME = { Nova:"Camisas Novas", Refrisada:"Camisas Refrisadas", Outros:"Outros" };
+        const GE_CAT_COR = { Nova:"#1F5FBF", Refrisada:"#E07B00", Outros:"#7C8799" };
+        let GE_DADOS = [];          // registros da aba BaseCurvaS (1 por operação)
+        let GE_ULT_APONT = '';      // maior "Data Real" da base (ISO)
+        let GE_ABA_NOME = '';
+        let GE_FORA_OPS = [];
+        const GE_F = { tipo:"", op:"", status:"", cli:"", bit:"", extra:false };
+        const GE_CHARTS = {};
+
+        const geOrdem = (cat, op) => GE_SEQS[cat] && GE_SEQS[cat].ops.includes(op) ? GE_SEQS[cat].ops.indexOf(op) + GE_SEQS[cat].base : null;
+        const gePad = n => String(n).padStart(2, '0');
+        const geISO = d => `${d.getFullYear()}-${gePad(d.getMonth()+1)}-${gePad(d.getDate())}`;
+        const geFmtD = s => s ? s.split('-').reverse().join('/') : '';
+        function geHojeISO() { return geISO(new Date()); }
+
+        // Converte o valor de uma célula de data (serial Excel, Date ou "dd/mm/aaaa") para "aaaa-mm-dd"
+        function geDataCelula(cel) {
+            if (!cel || cel.v === undefined || cel.v === null || cel.v === '') return '';
+            let v = cel.v;
+            if (v instanceof Date) return geISO(v);
+            if (typeof v === 'number' && isFinite(v) && v > 0) {
+                let d = new Date(Math.round((v - 25569) * 86400000));
+                return `${d.getUTCFullYear()}-${gePad(d.getUTCMonth()+1)}-${gePad(d.getUTCDate())}`;
+            }
+            let m = String(v).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+            if (m) return `${m[3]}-${gePad(m[2])}-${gePad(m[1])}`;
+            m = String(v).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+            return m ? `${m[1]}-${m[2]}-${m[3]}` : '';
+        }
+
+        // Lê a aba BaseCurvaS célula a célula (a aba tem ~1 milhão de linhas formatadas e vazias,
+        // então NÃO usa sheet_to_json na faixa inteira: para após 500 linhas vazias seguidas).
+        function ExtrairBaseGerencial(sheet) {
+            GE_DADOS = []; GE_ULT_APONT = ''; GE_FORA_OPS = [];
+            if (!sheet || !sheet['!ref']) return;
+            const rng = XLSX.utils.decode_range(sheet['!ref']);
+            const cel = (r, c) => sheet[XLSX.utils.encode_cell({ r, c })];
+            const txt = (r, c) => { const x = cel(r, c); return x && x.v !== undefined && x.v !== null ? String(x.v).trim() : ''; };
+
+            // cabeçalho: primeira linha (até a 10ª) que contenha a coluna OPERAÇÕES
+            let hr = -1, col = {};
+            for (let r = rng.s.r; r <= Math.min(rng.s.r + 10, rng.e.r) && hr < 0; r++) {
+                for (let c = rng.s.c; c <= rng.e.c; c++) {
+                    if (normalizarTexto(txt(r, c)) === 'OPERACOES') { hr = r; break; }
+                }
+            }
+            if (hr < 0) return;
+            for (let c = rng.s.c; c <= rng.e.c; c++) {
+                const n = normalizarTexto(txt(hr, c));
+                if (!n) continue;
+                if (n === 'CLIENTE') col.cli = c;
+                else if (n === 'TIPO') col.tipo = c;
+                else if (n === 'BITOLA') col.bit = c;
+                else if (n.includes('CODALTERNATIVO')) col.rolo = c;
+                else if (n === 'OPERACOES') col.op = c;
+                else if (n.includes('DATAPLANJ')) col.planj = c;
+                else if (n.includes('DATAREAL')) col.real = c;
+                else if (n.includes('CONTROLEDEATUALIZ')) col.ctrl = c;
+            }
+            if (col.op === undefined || col.ctrl === undefined) return;
+
+            const hoje = geHojeISO();
+            let vazias = 0;
+            for (let r = hr + 1; r <= rng.e.r; r++) {
+                const op = txt(r, col.op);
+                if (!op) { if (++vazias > 500) break; continue; }
+                vazias = 0;
+                const tipoBruto = col.tipo !== undefined ? txt(r, col.tipo) : '';
+                const tipo = (tipoBruto === 'Nova' || tipoBruto === 'Refrisada') ? tipoBruto : 'Outros';
+                const ctrl = cel(r, col.ctrl);
+                const conc = !!ctrl && parseFloat(String(ctrl.v).replace(',', '.')) >= 1;
+                const planj = col.planj !== undefined ? geDataCelula(cel(r, col.planj)) : '';
+                const real = col.real !== undefined ? geDataCelula(cel(r, col.real)) : '';
+                if (real && real > GE_ULT_APONT) GE_ULT_APONT = real;
+                const reg = {
+                    cli: col.cli !== undefined ? txt(r, col.cli) : '',
+                    tipo, op,
+                    bit: col.bit !== undefined ? txt(r, col.bit) : '',
+                    rolo: col.rolo !== undefined ? txt(r, col.rolo) : '',
+                    planj, conc,
+                    atr: !conc && !!planj && planj < hoje
+                };
+                reg.seq = geOrdem(tipo, op) !== null;
+                GE_DADOS.push(reg);
+            }
+            GE_FORA_OPS = [...new Set(GE_DADOS.filter(r => !r.seq).map(r => r.op))];
+        }
+
+        const geEsc = v => String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+        const geNf = n => n.toLocaleString('pt-BR');
+        const gePf = p => p === null || p === undefined ? '—' : (p*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%';
+        const geCor = p => p === null ? '#CBD3DE' : p < .15 ? '#D62828' : p < .40 ? '#D9A100' : '#2E8B57';
+        const geAgg = rows => { const a = { prev:rows.length, conc:0, atr:0 }; rows.forEach(r => { if (r.conc) a.conc++; if (r.atr) a.atr++; }); a.pend = a.prev - a.conc; a.pct = a.prev ? a.conc / a.prev : null; return a; };
+
+        function geFiltrar(ignorar) {
+            const F = GE_F;
+            return GE_DADOS.filter(r =>
+                (F.extra || r.seq) &&
+                (ignorar === 'tipo' || !F.tipo || r.tipo === F.tipo) &&
+                (!F.op || r.op === F.op) &&
+                (!F.cli || r.cli === F.cli) &&
+                (!F.bit || r.bit === F.bit) &&
+                (!F.status || (F.status === 'C' ? r.conc : F.status === 'P' ? !r.conc : r.atr)));
+        }
+
+        // Lista de operações do filtro conforme a categoria selecionada (sem misturar sequências)
+        function geOpsDoFiltro() {
+            const F = GE_F, g = [];
+            if (!F.tipo || F.tipo === 'Nova') g.push(['Camisas Novas', GE_SEQ_N.map(o => [o, `${geOrdem('Nova', o)} · ${o}`])]);
+            if (!F.tipo || F.tipo === 'Refrisada') g.push(['Camisas Refrisadas', GE_SEQ_R.map(o => [o, `${geOrdem('Refrisada', o)} · ${o}`])]);
+            if (F.extra) {
+                const fo = GE_FORA_OPS.filter(o => GE_DADOS.some(r => !r.seq && r.op === o && (!F.tipo || r.tipo === F.tipo)));
+                if (fo.length) g.push(['Fora da sequência', fo.map(o => [o, `— ${o}`])]);
+            }
+            return g;
+        }
+
+        // rótulo de valor ao final da barra (plugin local, só nos gráficos desta aba)
+        const GE_VALUE_LABEL = { id:'geValueLabel', afterDatasetsDraw(c) {
+            const ctx = c.ctx; ctx.save(); ctx.font = '600 10.5px "Segoe UI", system-ui, sans-serif'; ctx.textBaseline = 'middle';
+            c.data.datasets.forEach((ds, i) => { const meta = c.getDatasetMeta(i); if (meta.hidden) return;
+                meta.data.forEach((bar, j) => { const v = ds.data[j];
+                    if (v === null || v === undefined) { ctx.fillStyle = '#8A94A6'; ctx.fillText('sem registros', c.scales.x.left + 5, bar.y); return; }
+                    ctx.fillStyle = '#111827'; ctx.fillText(v.toLocaleString('pt-BR') + '%', bar.x + 5, bar.y); }); });
+            ctx.restore(); } };
+
+        function geGrafico(cat, canvasId, boxId, rowsCat) {
+            const ops = GE_SEQS[cat].ops.filter(o => !GE_F.op || o === GE_F.op);
+            const m = {}; rowsCat.forEach(r => (m[r.op] = m[r.op] || []).push(r));
+            const ag = ops.map(o => ({ op:o, ...geAgg(m[o] || []) }));
+            const box = document.getElementById(boxId), cv = document.getElementById(canvasId);
+            if (!box || !cv) return;
+            box.style.height = Math.max(160, ops.length * 27 + 50) + 'px';
+            if (GE_CHARTS[canvasId]) GE_CHARTS[canvasId].destroy();
+            GE_CHARTS[canvasId] = new Chart(cv, { type:'bar',
+                data:{ labels: ops.map(o => `${geOrdem(cat, o)} · ${o}`),
+                    datasets:[{ data: ag.map(x => x.pct === null ? null : +(x.pct*100).toFixed(1)), backgroundColor: ag.map(x => geCor(x.pct)), borderRadius:3, barThickness:16 }] },
+                options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, animation:{ duration:300 }, layout:{ padding:{ right:70 } },
+                    plugins:{ legend:{ display:false },
+                        tooltip:{ callbacks:{ label: c => { const x = ag[c.dataIndex]; return x.pct === null ? 'Sem registros na seleção' : `${gePf(x.pct)} · ${geNf(x.conc)} de ${geNf(x.prev)} concluídas`; } } } },
+                    scales:{ x:{ min:0, max:100, grid:{ color:'#EDF1F5' }, border:{ display:false }, ticks:{ callback: v => v + '%' } },
+                             y:{ grid:{ display:false }, border:{ display:false }, ticks:{ autoSkip:false, font:{ size:10.5 } } } },
+                    onClick:(e, el) => { if (el.length) geSet('op', ops[el[0].index], true); } },
+                plugins:[GE_VALUE_LABEL] });
+        }
+
+        // Monta a estrutura da aba (uma vez por renderização da aba); os blocos internos são
+        // atualizados por geRender() a cada mudança de filtro.
+        function TabRelatorioGerencial(t) {
+            Object.keys(GE_CHARTS).forEach(k => { GE_CHARTS[k].destroy(); delete GE_CHARTS[k]; });
+            if (!GE_DADOS.length) {
+                const listaAbas = ULTIMAS_ABAS_PLANILHA.length ? `<p style="margin-top:8px;">Abas encontradas nesta planilha: ${ULTIMAS_ABAS_PLANILHA.map(a => escapeHtml(a)).join(', ')}</p>` : '';
+                t.innerHTML = `<div class="state-empty"><p>Aba "BaseCurvaS Entressafra 2026-2027" não encontrada ou sem registros na planilha.</p>${listaAbas}</div>`;
+                return;
+            }
+            const clientes = [...new Set(GE_DADOS.map(r => r.cli))].filter(Boolean).sort((a,b) => a.localeCompare(b,'pt'));
+            const bitolas = [...new Set(GE_DADOS.map(r => r.bit))].filter(Boolean).sort((a,b) => (parseFloat(a)||0) - (parseFloat(b)||0));
+            const legenda = `<div class="ge-legend"><span><i style="background:#D62828"></i>&lt; 15% (crítico)</span><span><i style="background:#D9A100"></i>15–40%</span><span><i style="background:#2E8B57"></i>≥ 40%</span></div>`;
+            t.innerHTML = `
+            <div class="ge-wrap" id="geRoot">
+                <div class="curva-s-card">
+                    <div class="curva-s-header cs-header-exec">
+                        <div class="cs-identidade">
+                            <div class="curva-s-logo"><i class="fa-solid fa-gear"></i><div class="logo-txt">FUNDIÇÃO<span>MORENO</span></div></div>
+                            <div class="cs-identidade-sep"></div>
+                            <div class="curva-s-title">Relatório Gerencial · Entressafra 2026-2027<small>Avanço das operações — Camisas Novas (20 operações) e Camisas Refrisadas (13 operações)</small></div>
+                        </div>
+                        <div class="ge-meta">Fonte: aba <b>${escapeHtml(GE_ABA_NOME)}</b><br>Último apontamento na base: <b>${geFmtD(GE_ULT_APONT) || '—'}</b> · Atraso calculado em: <b>${geFmtD(geHojeISO())}</b></div>
+                    </div>
+                    <div class="ge-filters">
+                        <div class="ge-fgroup"><label>Tipo de camisa</label>
+                            <div class="ge-seg" id="geTipo">
+                                <button data-ge-tipo="">Todas</button><button data-ge-tipo="Nova">Camisas Novas</button><button data-ge-tipo="Refrisada">Camisas Refrisadas</button><button data-ge-tipo="Outros">Outros</button>
+                            </div></div>
+                        <div class="ge-fgroup"><label>Operação</label><select id="geOp"></select></div>
+                        <div class="ge-fgroup"><label>Status</label><select id="geStatus"><option value="">Todos</option><option value="C">Concluídas</option><option value="P">Pendentes</option><option value="A">Pendentes em atraso</option></select></div>
+                        <div class="ge-fgroup"><label>Cliente</label><select id="geCli"><option value="">Todos os clientes</option>${clientes.map(c => `<option value="${geEsc(c)}">${geEsc(c)}</option>`).join('')}</select></div>
+                        <div class="ge-fgroup"><label>Bitola</label><select id="geBit"><option value="">Todas as bitolas</option>${bitolas.map(b => `<option value="${geEsc(b)}">${geEsc(b)}</option>`).join('')}</select></div>
+                        <label class="ge-chk" title="Inclui nos totais os registros que não pertencem à sequência da sua categoria (Retífica e Tipo &quot;-&quot;/&quot;Mesma&quot;)"><input type="checkbox" id="geExtra"> Incluir operações fora da sequência padrão</label>
+                        <button class="ge-btn" id="geLimpar"><i class="fa-solid fa-filter-circle-xmark"></i> Limpar filtros</button>
+                        <div class="ge-active" id="geAtivos"></div>
+                    </div>
+                </div>
+                <div class="ge-kpis">
+                    <div class="ge-kpi k-prev"><div class="lbl">Operações previstas</div><div class="val" id="geKPrev">0</div><div class="foot" id="geKPrevF"></div></div>
+                    <div class="ge-kpi k-conc"><div class="lbl">Operações concluídas</div><div class="val" id="geKConc">0</div><div class="foot" id="geKConcF"></div></div>
+                    <div class="ge-kpi k-pend"><div class="lbl">Operações pendentes</div><div class="val" id="geKPend">0</div><div class="foot" id="geKPendF"></div></div>
+                    <div class="ge-kpi k-pct"><div class="lbl">% geral de conclusão</div><div class="val" id="geKPct">0%</div><div class="ge-bar"><span id="geKPctBar" style="background:var(--moreno-red);width:0"></span></div></div>
+                </div>
+                <div class="ge-cmp" id="geCmp"></div>
+                <div class="ge-grid2" id="geGridCharts">
+                    <div class="curva-s-card ge-panel" id="gePanelNova">
+                        <div class="hd"><div><h3>Avanço por operação · <span style="color:#1F5FBF">Camisas Novas</span></h3><div class="desc">Sequência das 20 operações (0 a 19). % concluída = soma de "Controle de atualização" ÷ contagem de operações. Clique numa barra para filtrar a operação.</div></div>${legenda}</div>
+                        <div class="ge-chartbox" id="geBoxNova"><canvas id="geChNova"></canvas></div>
+                    </div>
+                    <div class="curva-s-card ge-panel" id="gePanelRefr">
+                        <div class="hd"><div><h3>Avanço por operação · <span style="color:#E07B00">Camisas Refrisadas</span></h3><div class="desc">Sequência das 13 operações (1 a 13). % concluída = soma de "Controle de atualização" ÷ contagem de operações. Clique numa barra para filtrar a operação.</div></div>${legenda}</div>
+                        <div class="ge-chartbox" id="geBoxRefr"><canvas id="geChRefr"></canvas></div>
+                    </div>
+                </div>
+                <div class="curva-s-card ge-panel">
+                    <div class="hd"><div><h3>Andamento por cliente</h3><div class="desc">Ordenado do maior para o menor % concluído. Clique numa linha para filtrar o cliente.</div></div></div>
+                    <div class="ge-tablewrap" id="geTblCli"></div>
+                </div>
+                <div class="ge-foot">Registros fora da sequência da sua categoria (Retífica e Tipo "-"/"Mesma") só entram nos totais com a opção "Incluir operações fora da sequência padrão". Pendente em atraso = operação sem "Controle de atualização" cuja Data Planejada é anterior à data de hoje.</div>
+            </div>`;
+
+            const root = document.getElementById('geRoot');
+            root.querySelectorAll('[data-ge-tipo]').forEach(b => b.onclick = () => geSet('tipo', b.dataset.geTipo));
+            document.getElementById('geOp').onchange = e => geSet('op', e.target.value);
+            document.getElementById('geStatus').onchange = e => geSet('status', e.target.value);
+            document.getElementById('geCli').onchange = e => geSet('cli', e.target.value);
+            document.getElementById('geBit').onchange = e => geSet('bit', e.target.value);
+            document.getElementById('geExtra').onchange = e => { GE_F.extra = e.target.checked; if (!GE_F.extra && GE_F.tipo === 'Outros') GE_F.tipo = ''; geRender(); };
+            document.getElementById('geLimpar').onclick = () => { Object.assign(GE_F, { tipo:"", op:"", status:"", cli:"", bit:"", extra:false }); geRender(); };
+            // cliques em linhas de tabela e cartões de categoria (delegação, sem onclick inline)
+            root.addEventListener('click', e => {
+                const el = e.target.closest('[data-ge-set]');
+                if (el) geSet(el.dataset.geSet, el.dataset.geVal, true);
+            });
+            // mantém filtros válidos se a planilha foi atualizada
+            if (GE_F.cli && !clientes.includes(GE_F.cli)) GE_F.cli = '';
+            if (GE_F.bit && !bitolas.includes(GE_F.bit)) GE_F.bit = '';
+            geRender();
+        }
+
+        // altera um filtro; alternar=true faz o segundo clique no mesmo valor limpar o filtro
+        function geSet(campo, valor, alternar) {
+            GE_F[campo] = (alternar && GE_F[campo] === valor) ? '' : valor;
+            geRender();
+        }
+
+        function geRender() {
+            if (!document.getElementById('geRoot')) return;
+            const F = GE_F;
+            // filtro de operação conforme a categoria
+            const g = geOpsDoFiltro(), selOp = document.getElementById('geOp');
+            if (!new Set(g.flatMap(x => x[1].map(o => o[0]))).has(F.op)) F.op = '';
+            selOp.innerHTML = '<option value="">Todas as operações</option>' + g.map(([lbl, ops]) =>
+                `<optgroup label="${geEsc(lbl)}">${ops.map(([v, tx]) => `<option value="${geEsc(v)}">${geEsc(tx)}</option>`).join('')}</optgroup>`).join('');
+            selOp.value = F.op;
+            document.querySelectorAll('#geTipo button').forEach(b => {
+                b.classList.toggle('active', b.dataset.geTipo === F.tipo);
+                if (b.dataset.geTipo === 'Outros') b.style.display = F.extra ? '' : 'none';
+            });
+            document.getElementById('geStatus').value = F.status;
+            document.getElementById('geCli').value = F.cli;
+            document.getElementById('geBit').value = F.bit;
+            document.getElementById('geExtra').checked = F.extra;
+
+            const rows = geFiltrar(), rowsTodosTipos = geFiltrar('tipo'), a = geAgg(rows);
+            const rolos = new Set(rows.map(r => r.cli + '|' + r.rolo)).size;
+
+            const at = [];
+            if (F.tipo) at.push(['Tipo', GE_CAT_NOME[F.tipo]]); if (F.op) at.push(['Operação', F.op]);
+            if (F.status) at.push(['Status', { C:'Concluídas', P:'Pendentes', A:'Pendentes em atraso' }[F.status]]);
+            if (F.cli) at.push(['Cliente', F.cli]); if (F.bit) at.push(['Bitola', F.bit]);
+            if (F.extra) at.push(['Escopo', 'incluindo operações fora da sequência padrão']);
+            document.getElementById('geAtivos').innerHTML = at.length ? 'Filtros ativos: ' + at.map(([k, v]) => `${k}: <b>${geEsc(v)}</b>`).join(' · ') : 'Sem filtros: visão completa da entressafra (Novas: 20 operações · Refrisadas: 13 operações).';
+
+            // KPIs
+            document.getElementById('geKPrev').textContent = geNf(a.prev);
+            document.getElementById('geKPrevF').textContent = `${geNf(rolos)} rolos/itens na seleção`;
+            document.getElementById('geKConc').textContent = geNf(a.conc);
+            document.getElementById('geKConcF').textContent = `${gePf(a.prev ? a.conc / a.prev : 0)} das previstas`;
+            document.getElementById('geKPend').textContent = geNf(a.pend);
+            document.getElementById('geKPendF').textContent = `${gePf(a.prev ? a.pend / a.prev : 0)} das previstas`;
+            document.getElementById('geKPct').textContent = gePf(a.pct ?? 0);
+            document.getElementById('geKPctBar').style.width = ((a.pct ?? 0) * 100) + '%';
+
+            // Comparativo por categoria (respeita os demais filtros, exceto o próprio tipo)
+            const porCat = {}; GE_CATS.forEach(c => porCat[c] = geAgg(rowsTodosTipos.filter(r => r.tipo === c)));
+            const cats = F.extra ? GE_CATS : ['Nova', 'Refrisada'];
+            const cmp = document.getElementById('geCmp');
+            cmp.style.setProperty('--cmpcols', cats.length);
+            cmp.innerHTML = cats.map(c => { const x = porCat[c]; return `
+                <div class="ge-cmpcard ${F.tipo && F.tipo !== c ? 'dim' : ''}" data-ge-set="tipo" data-ge-val="${c}" title="Clique para filtrar ${GE_CAT_NOME[c]}">
+                    <div class="hd"><div class="ttl"><span class="ge-dot" style="background:${GE_CAT_COR[c]}"></span>${GE_CAT_NOME[c]}</div><div class="pct" style="color:${GE_CAT_COR[c]}">${gePf(x.pct)}</div></div>
+                    <div class="ge-bar"><span style="width:${(x.pct || 0) * 100}%;background:${GE_CAT_COR[c]}"></span></div>
+                    <div class="nums"><span>Previstas <b>${geNf(x.prev)}</b></span><span>Concluídas <b>${geNf(x.conc)}</b></span><span>Pendentes <b>${geNf(x.pend)}</b></span><span>Em atraso <b style="color:#D62828">${geNf(x.atr)}</b></span></div>
+                </div>`; }).join('');
+
+            // Gráficos: cada categoria na sua sequência; com filtro de tipo, só o da categoria escolhida
+            const mostraN = (!F.tipo || F.tipo === 'Nova') && GE_SEQ_N.some(o => !F.op || o === F.op);
+            const mostraR = (!F.tipo || F.tipo === 'Refrisada') && GE_SEQ_R.some(o => !F.op || o === F.op);
+            document.getElementById('gePanelNova').classList.toggle('hidden', !mostraN);
+            document.getElementById('gePanelRefr').classList.toggle('hidden', !mostraR);
+            const grid = document.getElementById('geGridCharts');
+            grid.classList.toggle('single', !(mostraN && mostraR));
+            grid.style.display = (mostraN || mostraR) ? '' : 'none';
+            if (mostraN) geGrafico('Nova', 'geChNova', 'geBoxNova', rowsTodosTipos.filter(r => r.tipo === 'Nova' && r.seq));
+            else if (GE_CHARTS.geChNova) { GE_CHARTS.geChNova.destroy(); delete GE_CHARTS.geChNova; }
+            if (mostraR) geGrafico('Refrisada', 'geChRefr', 'geBoxRefr', rowsTodosTipos.filter(r => r.tipo === 'Refrisada' && r.seq));
+            else if (GE_CHARTS.geChRefr) { GE_CHARTS.geChRefr.destroy(); delete GE_CHARTS.geChRefr; }
+
+            // barra de % usada na tabela por cliente
+            const barra = (p, cor) => `<div class="ge-pbar"><div class="ge-bar"><span style="width:${(p || 0) * 100}%;background:${cor}"></span></div><b>${gePf(p)}</b></div>`;
+
+            // Tabela por cliente
+            const mCli = {}; rows.forEach(r => (mCli[r.cli] = mCli[r.cli] || []).push(r));
+            const cl = Object.keys(mCli).map(c => { const all = rowsTodosTipos.filter(r => r.cli === c);
+                return { c, ...geAgg(mCli[c]), n:geAgg(all.filter(r => r.tipo === 'Nova')), rf:geAgg(all.filter(r => r.tipo === 'Refrisada')), rolos:new Set(mCli[c].map(r => r.rolo)).size }; })
+                .sort((p, q) => (q.pct ?? 0) - (p.pct ?? 0) || p.c.localeCompare(q.c, 'pt'));
+            document.getElementById('geTblCli').innerHTML = cl.length
+                ? `<table class="ge-table"><thead><tr><th>Cliente</th><th class="num">Rolos/itens</th><th class="num">Previstas</th><th class="num">Concluídas</th><th class="num">Pendentes</th><th class="num">Em atraso</th><th>% Concluída</th><th class="num">% Novas</th><th class="num">% Refrisadas</th></tr></thead><tbody>
+                    ${cl.map(x => `<tr class="clk ${F.cli === x.c ? 'sel' : ''}" data-ge-set="cli" data-ge-val="${geEsc(x.c)}"><td>${geEsc(x.c)}</td><td class="num">${geNf(x.rolos)}</td><td class="num">${geNf(x.prev)}</td><td class="num">${geNf(x.conc)}</td><td class="num">${geNf(x.pend)}</td>
+                        <td class="num">${x.atr ? `<span class="ge-tag">${geNf(x.atr)}</span>` : '<span class="ge-muted">0</span>'}</td><td>${barra(x.pct, geCor(x.pct))}</td>
+                        <td class="num" style="color:#1F5FBF">${x.n.prev ? gePf(x.n.pct) : '<span class="ge-muted">—</span>'}</td><td class="num" style="color:#E07B00">${x.rf.prev ? gePf(x.rf.pct) : '<span class="ge-muted">—</span>'}</td></tr>`).join('')}</tbody></table>`
+                : '<div class="ge-empty">Nenhum registro para os filtros selecionados.</div>';
+        }
+
         function TrocarAba(tipo) {
             layout = tipo;
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            let btnId = {'CURVA_S':'navCurvaS', 'REL_PROG':'navRelProg'}[tipo];
+            let btnId = {'CURVA_S':'navCurvaS', 'REL_PROG':'navRelProg', 'REL_GER':'navRelGer'}[tipo];
             if(document.getElementById(btnId)) document.getElementById(btnId).classList.add('active');
             
             document.getElementById('wrapperBusca').style.display = tipo === 'KANBAN' ? 'block' : 'none';
@@ -8568,6 +9320,7 @@
             // Aba "Program. Capacitada" removida do menu; a função TabProgramacaoCapacitada
             // continua no código (sem uso) caso queira reativá-la no futuro.
             if(layout === "CURVA_S") TabCurvaS(trg);
+            if(layout === "REL_GER") TabRelatorioGerencial(trg);
             if(layout === "REL_PROG") {
                 let sem = document.getElementById('filtroSemanaGeral').value;
                 let d = BASE_PROD;
@@ -9404,13 +10157,38 @@
             DesenharGraficoCurvaS(0, CURVA_S_LABELS.length - 1);
         }
 
-        // Eixo X = SEMANA. Cada ponto consolida os dias da semana (ver ConsolidarSemanasCurvaS).
-        // O filtro De/Até (semana) define quais semanas são exibidas.
+        // Eixo X = SEMANA (escala linear: a semana i ocupa o trecho [i-0,5 ; i+0,5], com o rótulo no
+        // centro, e o acumulado do ÚLTIMO dia da semana fica no fim do trecho, x = i+0,5). O filtro De/Até (semana) define quais semanas são exibidas.
+        //
+        // PROPORCIONALIDADE (semana em andamento): o Real é posicionado na fração da semana
+        // correspondente à data em que foi lançado (ex.: 1º dia de n = início da semana + 1/n), e o Planejado
+        // ganha um ponto extra NA MESMA DATA. Assim as duas linhas comparam o mesmo dia — igual
+        // aos cards do detalhe diário — em vez de comparar o Real de hoje com o Planejado de sábado.
         function DesenharGraficoCurvaS(idxDe, idxAte) {
             let semanas = ConsolidarSemanasCurvaS().filter(s => s.idx >= idxDe && s.idx <= idxAte && s.dias.length);
             let labels = semanas.map(s => s.semana);
-            let plan = semanas.map(s => s.plan);
-            let real = semanas.map(s => s.real);
+
+            // Posição no eixo X de um registro diário dentro da semana i (fração proporcional ao dia)
+            function posicaoDia(i, s, reg) {
+                let k = s.dias.indexOf(reg), n = s.dias.length;
+                if (k === -1 || n === 0) return i + 0.5;
+                return (i - 0.5) + (k + 1) / n;
+            }
+
+            let planData = [], realData = [], idxPlanHoje = -1;
+            semanas.forEach((s, i) => {
+                // Real: na posição do dia em que foi lançado
+                let xReal = s.regReal ? posicaoDia(i, s, s.regReal) : i + 0.5;
+                realData.push({ x: xReal, y: s.real, s, reg: s.regReal });
+
+                // Planejado: ponto extra na mesma data do Real, quando o Real não é do último dia da semana
+                if (s.regReal && xReal < i + 0.5 - 1e-9 && s.regReal.plan !== null && s.regReal.plan !== undefined) {
+                    idxPlanHoje = planData.length;
+                    planData.push({ x: xReal, y: s.regReal.plan, s, reg: s.regReal, mesmaData: true });
+                }
+                // Planejado do fim da semana
+                planData.push({ x: i + 0.5, y: s.plan, s, reg: s.regPlan });
+            });
 
             let ctx = document.getElementById('curvaSChart');
             if (!ctx) return;
@@ -9431,10 +10209,10 @@
             }
             let idxAtualGlobal = SemanaAtualIdxCurvaS();
             let idxAtual = semanas.findIndex(s => s.idx === idxAtualGlobal);
-            let indicesPlan = indicesRotulo(plan, 10);
-            if (idxAtual !== -1) indicesPlan.delete(idxAtual);   // evita sobrepor ao rótulo do Real
+            let indicesPlan = indicesRotulo(planData.map(p => p.y), 10);
+            if (idxPlanHoje !== -1) indicesPlan.delete(idxPlanHoje);   // evita sobrepor ao rótulo do Real
             let idxUltReal = -1;
-            for (let i = real.length - 1; i >= 0; i--) { if (real[i] !== null) { idxUltReal = i; break; } }
+            for (let i = realData.length - 1; i >= 0; i--) { if (realData[i].y !== null) { idxUltReal = i; break; } }
 
             // Faixa de meses sob o eixo (mês da semana pelo critério ISO — quinta-feira)
             let gruposMeses = [];
@@ -9472,28 +10250,35 @@
                 }
             };
 
-            // Destaque da semana atual (faixa azul) e da semana aberta no detalhe diário (contorno)
+            // Destaque da semana atual (faixa azul) e da semana aberta no detalhe diário.
+            // A faixa cobre o trecho da semana no eixo: de i-0,5 (início) a i+0,5 (fim).
+            const faixaSemana = (chart, i) => {
+                let x0 = chart.scales.x.getPixelForValue(i - 0.5);
+                let x1 = chart.scales.x.getPixelForValue(i + 0.5);
+                return { x0, x1, w: Math.max(x1 - x0, 2) };
+            };
             const pluginSemanaAtual = {
                 id: 'semanaAtual',
                 beforeDatasetsDraw(chart) {
-                    const { top, bottom } = chart.chartArea, c2d = chart.ctx, lc = largura(chart);
+                    const { top, bottom } = chart.chartArea, c2d = chart.ctx;
                     c2d.save();
                     let idxDiario = semanas.findIndex(s => s.idx === CURVA_S_SEM_DIARIO);
                     if (idxDiario !== -1 && idxDiario !== idxAtual) {
-                        const x = chart.scales.x.getPixelForValue(idxDiario);
+                        const f = faixaSemana(chart, idxDiario);
                         c2d.fillStyle = 'rgba(15,23,42,0.04)';
-                        c2d.fillRect(x - lc / 2, top, lc, bottom - top);
+                        c2d.fillRect(f.x0, top, f.w, bottom - top);
                     }
                     if (idxAtual !== -1) {
-                        const x = chart.scales.x.getPixelForValue(idxAtual);
+                        const f = faixaSemana(chart, idxAtual);
                         c2d.fillStyle = 'rgba(37,99,235,0.08)';
-                        c2d.fillRect(x - lc / 2, top, lc, bottom - top);
+                        c2d.fillRect(f.x0, top, f.w, bottom - top);
                         c2d.strokeStyle = 'rgba(37,99,235,0.35)'; c2d.lineWidth = 1;
-                        c2d.strokeRect(x - lc / 2 + 0.5, top + 0.5, lc - 1, bottom - top - 1);
+                        c2d.strokeRect(f.x0 + 0.5, top + 0.5, f.w - 1, bottom - top - 1);
                         const txt = 'SEMANA ATUAL';
                         c2d.font = `700 10px ${FONTE}`;
                         const w = c2d.measureText(txt).width + 12;
-                        let bx = Math.min(Math.max(x - w / 2, chart.chartArea.left), chart.chartArea.right - w);
+                        const xc = f.x0 + f.w / 2;
+                        let bx = Math.min(Math.max(xc - w / 2, chart.chartArea.left), chart.chartArea.right - w);
                         c2d.fillStyle = '#1D4ED8';
                         c2d.fillRect(bx, top - 20, w, 16);
                         c2d.fillStyle = '#FFFFFF'; c2d.textAlign = 'center'; c2d.textBaseline = 'middle';
@@ -9503,14 +10288,16 @@
                 }
             };
 
+            let xMin = -0.5;
+            let xMax = Math.max(0, labels.length - 1) + 0.5;
+
             graficoCurvaS = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: labels,
                     datasets: [
                         {
                             label: 'Planejado',
-                            data: plan,
+                            data: planData,
                             borderColor: '#2563EB',
                             backgroundColor: '#2563EB',
                             borderDash: [6, 4],
@@ -9524,12 +10311,12 @@
                                 align: 'top', anchor: 'end', offset: 4,
                                 color: '#1E40AF',
                                 font: { family: FONTE, size: 11, weight: '600' },
-                                formatter: rotuloPct
+                                formatter: (v) => rotuloPct(v && v.y)
                             }
                         },
                         {
                             label: 'Avanço real',
-                            data: real,
+                            data: realData,
                             borderColor: '#E30613',
                             backgroundColor: 'rgba(227,6,19,0.06)',
                             borderWidth: 2.5,
@@ -9546,7 +10333,7 @@
                                 backgroundColor: '#E30613', color: '#FFFFFF', borderRadius: 4,
                                 padding: { top: 3, bottom: 3, left: 6, right: 6 },
                                 font: { family: FONTE, size: 11, weight: '700' },
-                                formatter: (v) => fmtPctCurvaS(v)
+                                formatter: (v) => fmtPctCurvaS(v && v.y)
                             }
                         }
                     ]
@@ -9554,10 +10341,12 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },
+                    interaction: { mode: 'nearest', axis: 'x', intersect: false },
                     layout: { padding: { top: 26, right: 26, bottom: 30 } },
                     onClick: (evt, els, chart) => {
-                        let i = Math.round(chart.scales.x.getValueForPixel(evt.x));
+                        // Clique dentro da faixa [i-0,5 ; i+0,5] abre a semana i
+                        let v = chart.scales.x.getValueForPixel(evt.x);
+                        let i = Math.min(semanas.length - 1, Math.max(0, Math.round(v)));
                         if (i >= 0 && i < semanas.length) { CURVA_S_SEM_DIARIO = semanas[i].idx; RenderizarDiarioCurvaS(); chart.draw(); }
                     },
                     onHover: (evt, els, chart) => { chart.canvas.style.cursor = 'pointer'; },
@@ -9568,11 +10357,19 @@
                             grid: { color: '#EEF2F6' }
                         },
                         x: {
+                            type: 'linear',
+                            min: xMin, max: xMax,
                             border: { color: '#CBD5E1' },
+                            afterBuildTicks: (scale) => {
+                                // Um tick por semana (inteiros), independentemente do padrão da escala linear
+                                let t = [];
+                                for (let i = 0; i < labels.length; i++) t.push({ value: i });
+                                scale.ticks = t;
+                            },
                             ticks: {
                                 autoSkip: true, autoSkipPadding: 4, maxRotation: 0, color: '#475569',
-                                font: (c) => ({ family: FONTE, size: 11, weight: c.index === idxAtual ? '800' : '500' }),
-                                callback: (v, i) => String(labels[i] || '').split('/')[0]
+                                font: (c) => ({ family: FONTE, size: 11, weight: (c.tick && c.tick.value === idxAtual) ? '800' : '500' }),
+                                callback: (v) => Number.isInteger(v) ? String(labels[v] || '').split('/')[0] : ''
                             },
                             grid: { display: false }
                         }
@@ -9584,18 +10381,20 @@
                             titleFont: { family: FONTE, size: 13, weight: '700' },
                             bodyFont: { family: FONTE, size: 12 },
                             footerFont: { family: FONTE, size: 12, weight: '600' },
+                            filter: (item, i, arr) => arr.findIndex(o => o.datasetIndex === item.datasetIndex) === i,
+                            itemSort: (a, b) => a.datasetIndex - b.datasetIndex,
                             callbacks: {
                                 title: (items) => {
-                                    let s = semanas[items[0].dataIndex];
+                                    let s = items[0].raw.s;
                                     return [`Semana ${s.semana}${s.idx === idxAtualGlobal ? ' · atual' : ''}`, s.periodo];
                                 },
                                 label: (c) => {
-                                    let s = semanas[c.dataIndex];
-                                    if (c.datasetIndex === 0) return ` Planejado: ${fmtPctCurvaS(s.plan)}${s.regPlan ? `  (acum. até ${s.regPlan.dataCurta})` : ''}`;
-                                    return ` Real: ${s.real === null ? '— (não lançado)' : fmtPctCurvaS(s.real) + `  (acum. até ${s.regReal.dataCurta})`}`;
+                                    let p = c.raw;
+                                    if (c.datasetIndex === 0) return ` Planejado: ${fmtPctCurvaS(p.y)}${p.reg ? `  (acum. até ${p.reg.dataCurta})` : ''}`;
+                                    return ` Real: ${p.y === null ? '— (não lançado)' : fmtPctCurvaS(p.y) + `  (acum. até ${p.reg.dataCurta})`}`;
                                 },
                                 footer: (items) => {
-                                    let s = semanas[items[0].dataIndex];
+                                    let s = items[0].raw.s;
                                     if (!s.regReal) return '';
                                     let sit = situacaoCurvaS(s.desvio);
                                     return [`Desvio em ${s.regReal.dataCurta}: ${fmtDesvioCurvaS(s.desvio)}`, `Situação: ${sit.rotulo.charAt(0) + sit.rotulo.slice(1).toLowerCase()}`, 'Clique para ver os dias da semana'];
