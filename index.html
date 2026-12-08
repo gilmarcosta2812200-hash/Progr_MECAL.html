@@ -1634,6 +1634,69 @@
         #mecal-app-root .ge-empty { padding:40px; text-align:center; color:var(--ge-muted); }
         #mecal-app-root .ge-foot { font-size:11px; color:var(--ge-muted); text-align:center; }
         @media (max-width:1200px) { #mecal-app-root .ge-kpis { grid-template-columns:repeat(2,1fr); } #mecal-app-root .ge-grid2 { grid-template-columns:1fr; } }
+        /* ------------------------------------------------------------------ */
+        /* Aba "Recebimentos × Expedições Entressafra" (prefixo re-)           */
+        /* ------------------------------------------------------------------ */
+        #mecal-app-root .re-kpis { grid-template-columns: 1fr 1fr 2fr; margin-top: 16px; }
+        #mecal-app-root .ge-kpi.re-k-exp { border-left-color: #1D9BD7; } #mecal-app-root .ge-kpi.re-k-exp .val { color: #1D9BD7; }
+        #mecal-app-root .ge-kpi.k-pend .val { color: #E07B00; }
+        #mecal-app-root .re-k-cli .re-cli { font-size: 13px; line-height: 1.6; color: var(--ge-ink); font-weight: 600; margin-top: 8px; }
+        #mecal-app-root .re-panel { margin-bottom: 0; }
+        #mecal-app-root .re-resumo { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12px; color: var(--ge-text); margin: -2px 0 8px; }
+        #mecal-app-root .re-resumo b { color: var(--ge-ink); }
+        #mecal-app-root .re-chartbox { height: 430px; }
+        #mecal-app-root .re-tabwrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--ge-line); border-radius: 8px; }
+        #mecal-app-root .re-tab { border-collapse: collapse; font-size: 11.5px; white-space: nowrap; width: 100%; }
+        #mecal-app-root .re-tab th, #mecal-app-root .re-tab td { padding: 6px 8px; text-align: center; border-right: 1px solid var(--ge-line2); }
+        #mecal-app-root .re-tab th { background: #F8FAFC; color: var(--ge-muted); font-weight: 700; font-size: 10.5px; border-bottom: 1px solid var(--ge-line); }
+        #mecal-app-root .re-tab td { color: var(--ge-ink); font-weight: 700; }
+        #mecal-app-root .re-tab td.zero { color: #B6BFCC; font-weight: 500; }
+        #mecal-app-root .re-tab th.atual, #mecal-app-root .re-tab td.atual { background: #EEF4FF; color: #1D4ED8; }
+        #mecal-app-root .re-tab th:first-child, #mecal-app-root .re-tab td.lbl { position: sticky; left: 0; background: #fff; text-align: left; z-index: 1; color: var(--ge-text); font-weight: 700; }
+        #mecal-app-root .re-tab th:first-child { background: #F8FAFC; }
+        #mecal-app-root .re-tab td.lbl i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+        #mecal-app-root .re-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: stretch; }
+        #mecal-app-root .re-det { border: 1px solid var(--ge-line); border-radius: 10px; background: #fff; display: flex; flex-direction: column; height: 430px; min-height: 0; overflow: hidden; }
+        #mecal-app-root .re-det-hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 10px 12px; border-top: 3px solid var(--ge-line); border-bottom: 1px solid var(--ge-line2); background: #F8FAFC; }
+        #mecal-app-root .re-det-tit { font-size: 13.5px; font-weight: 800; color: var(--ge-ink); }
+        #mecal-app-root .re-det-sub { font-size: 11.5px; color: var(--ge-muted); margin-top: 2px; }
+        #mecal-app-root .re-det-atual { font-size: 9.5px; font-weight: 800; color: #1D4ED8; background: #EEF4FF; border-radius: 4px; padding: 1px 5px; vertical-align: 2px; text-transform: uppercase; }
+        #mecal-app-root .re-det-limpar { border: 1px solid var(--ge-line); background: #fff; color: var(--ge-text); border-radius: 6px; font-size: 11.5px; font-weight: 700; padding: 4px 9px; cursor: pointer; white-space: nowrap; }
+        #mecal-app-root .re-det-limpar:hover { border-color: #E30613; color: #E30613; }
+        #mecal-app-root .re-det-vazio { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--ge-muted); font-size: 12.5px; text-align: center; padding: 20px; }
+        #mecal-app-root .re-det-vazio i { font-size: 26px; color: #CBD5E1; }
+        #mecal-app-root .re-det-resumo { width: 100%; border-collapse: collapse; font-size: 12px; flex: 0 0 auto; }
+        #mecal-app-root .re-det-resumo th { text-align: left; font-weight: 600; color: var(--ge-text); padding: 3px 12px; }
+        #mecal-app-root .re-det-resumo td { text-align: right; font-weight: 700; color: var(--ge-ink); padding: 3px 12px; }
+        #mecal-app-root .re-det-resumo tr + tr th, #mecal-app-root .re-det-resumo tr + tr td { border-top: 1px solid var(--ge-line2); }
+        #mecal-app-root .re-det .q { font-weight: 800; }
+        #mecal-app-root .re-det-cli-tit { display: flex; justify-content: space-between; padding: 7px 12px 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ge-muted); border-top: 1px solid var(--ge-line); background: #F8FAFC; flex: 0 0 auto; }
+        #mecal-app-root .re-det-cli-tit span { text-transform: none; letter-spacing: 0; font-weight: 600; }
+        #mecal-app-root .re-det-cli { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+        #mecal-app-root .re-det-cli table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+        #mecal-app-root .re-det-cli th { position: sticky; top: 0; background: #fff; z-index: 1; text-align: right; font-size: 10px; color: var(--ge-muted); font-weight: 700; padding: 5px 8px; border-bottom: 1px solid var(--ge-line); }
+        #mecal-app-root .re-det-cli th:first-child, #mecal-app-root .re-det-cli td.cli { text-align: left; padding-left: 12px; }
+        #mecal-app-root .re-det-cli td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--ge-line2); color: var(--ge-ink); }
+        #mecal-app-root .re-det-cli td:last-child, #mecal-app-root .re-det-cli th:last-child { padding-right: 12px; }
+        #mecal-app-root .re-det-cli table, #mecal-app-root .re-det-total { table-layout: fixed; }
+        #mecal-app-root .re-det col.n { width: 52px; }
+        #mecal-app-root .re-det-cli td.cli { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #mecal-app-root .re-det-total { width: 100%; border-collapse: collapse; font-size: 11.5px; flex: 0 0 auto; background: #F8FAFC; border-top: 1px solid var(--ge-line); }
+        #mecal-app-root .re-det-total td { text-align: right; padding: 6px 8px; font-weight: 800; color: var(--ge-ink); }
+        #mecal-app-root .re-det-total td:first-child { text-align: left; padding-left: 12px; }
+        #mecal-app-root .re-det-total td:last-child { padding-right: 12px; }
+        #mecal-app-root .re-det-nada { padding: 16px 12px; font-size: 12px; color: var(--ge-muted); }
+        #mecal-app-root .re-tab th.sel, #mecal-app-root .re-tab td.sel { background: #FFF4E5; color: #9A4D00; box-shadow: inset 0 -2px 0 #E07B00; }
+        @media (max-width:1200px) { #mecal-app-root .re-corpo { grid-template-columns: minmax(0, 1fr); } #mecal-app-root .re-det { height: 400px; } #mecal-app-root .re-chartbox { height: 360px; } }
+        #mecal-app-root .rc-chartbox { height: 400px; }
+        #mecal-app-root .rc-legenda { display: flex; gap: 18px; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--ge-ink); }
+        #mecal-app-root .rc-legenda i { display: inline-block; width: 22px; height: 4px; border-radius: 2px; margin-right: 7px; vertical-align: 3px; }
+        #mecal-app-root .rc-legenda b { margin-left: 4px; color: var(--ge-muted); font-weight: 700; }
+        #mecal-app-root .re-tab td.tot { background: #F8FAFC; font-weight: 800; }
+        #mecal-app-root .rc-valid { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; font-size: 11.5px; color: var(--ge-text); }
+        #mecal-app-root .rc-valid .aviso { color: #B45309; }
+        #mecal-app-root .rc-valid .ok { color: #1E7B34; font-weight: 700; } #mecal-app-root .rc-valid .erro { color: #D62828; font-weight: 700; }
+        @media (max-width:1200px) { #mecal-app-root .re-kpis { grid-template-columns: 1fr 1fr; } #mecal-app-root .re-k-cli { grid-column: 1 / -1; } }
     </style>
 </head>
 <body>
@@ -1849,6 +1912,7 @@
     <div class="navigation-tabs">
         <button id="navCurvaS" class="nav-btn active" onclick="MECAL.TrocarAba('CURVA_S')"><i class="fa-solid fa-chart-line"></i> Curva "S" Entressafra</button>
         <button id="navRelGer" class="nav-btn" onclick="MECAL.TrocarAba('REL_GER')"><i class="fa-solid fa-chart-column"></i> Relatório Gerencial Entressafra</button>
+        <button id="navRecExp" class="nav-btn" onclick="MECAL.TrocarAba('REC_EXP')"><i class="fa-solid fa-truck-ramp-box"></i> Recebimentos × Expedições Entressafra</button>
     </div>
 
     <div class="search-area" id="wrapFiltroRecursoMatriz" style="display: none;">
@@ -8953,6 +9017,7 @@
         const GE_CAT_NOME = { Nova:"Camisas Novas", Refrisada:"Camisas Refrisadas", Outros:"Outros" };
         const GE_CAT_COR = { Nova:"#1F5FBF", Refrisada:"#E07B00", Outros:"#7C8799" };
         let GE_DADOS = [];          // registros da aba BaseCurvaS (1 por operação)
+        let GE_TEM_SEMANO = false;   // a aba BaseCurvaS tem a coluna Sem/Ano (comparativo Recebimentos × Expedições)
         let GE_ULT_APONT = '';      // maior "Data Real" da base (ISO)
         let GE_ABA_NOME = '';
         let GE_FORA_OPS = [];
@@ -8983,7 +9048,7 @@
         // Lê a aba BaseCurvaS célula a célula (a aba tem ~1 milhão de linhas formatadas e vazias,
         // então NÃO usa sheet_to_json na faixa inteira: para após 500 linhas vazias seguidas).
         function ExtrairBaseGerencial(sheet) {
-            GE_DADOS = []; GE_ULT_APONT = ''; GE_FORA_OPS = [];
+            GE_DADOS = []; GE_ULT_APONT = ''; GE_FORA_OPS = []; GE_TEM_SEMANO = false;
             if (!sheet || !sheet['!ref']) return;
             const rng = XLSX.utils.decode_range(sheet['!ref']);
             const cel = (r, c) => sheet[XLSX.utils.encode_cell({ r, c })];
@@ -9008,8 +9073,11 @@
                 else if (n.includes('DATAPLANJ')) col.planj = c;
                 else if (n.includes('DATAREAL')) col.real = c;
                 else if (n.includes('CONTROLEDEATUALIZ')) col.ctrl = c;
+                else if (n === 'SEMANO' || n === 'SEMANAANO' || n.startsWith('SEMANAPLANEJ')) col.semano = c;
             }
             if (col.op === undefined || col.ctrl === undefined) return;
+            GE_TEM_SEMANO = col.semano !== undefined;
+            const semAnoTxt = (r) => { const x = col.semano !== undefined ? cel(r, col.semano) : null; return !x ? '' : String(x.w !== undefined ? x.w : (x.v ?? '')).trim(); };
 
             const hoje = geHojeISO();
             let vazias = 0;
@@ -9030,6 +9098,8 @@
                     bit: col.bit !== undefined ? txt(r, col.bit) : '',
                     rolo: col.rolo !== undefined ? txt(r, col.rolo) : '',
                     planj, conc,
+                    dreal: real,   // "Data Real" — usada só pela aba Recebimentos × Expedições
+                    semano: semAnoTxt(r),   // "Sem/Ano" — usada só pelo comparativo Recebimentos × Expedições
                     atr: !conc && !!planj && planj < hoje
                 };
                 reg.seq = geOrdem(tipo, op) !== null;
@@ -9261,10 +9331,555 @@
                 : '<div class="ge-empty">Nenhum registro para os filtros selecionados.</div>';
         }
 
+        // =====================================================================
+        // Aba "Recebimentos × Expedições Entressafra" — análise semanal
+        // Fonte: a MESMA base do Relatório Gerencial (GE_DADOS, aba "BaseCurvaS Entressafra"),
+        // sem base paralela. Somente leitura; não altera nada das outras abas.
+        //   · Recebimento = registro da operação RECEBIMENTO com "Data Real" preenchida;
+        //   · Expedição   = registro da operação EXPEDIÇÃO com "Data Real" preenchida.
+        //   · 1 camisa = 1 rolo (Cliente + Cód. Alternativo) → cada camisa conta UMA vez por
+        //     evento (se houver mais de uma linha do mesmo evento, vale a data mais antiga).
+        //   · Registros sem a data do evento ficam fora daquela análise.
+        //   · Semana = padrão NÚMSEMANA(data;2) da planilha, no formato S/AAAA.
+        // Cada gráfico tem seu próprio modo (Frequência semanal / Acumulado), independente.
+        // =====================================================================
+        const RE_MODO = { rec: 'semanal', exp: 'semanal' };   // estado independente por gráfico
+        const RE_CHARTS = {};
+        const RE_SEL = { rec: null, exp: null };              // semana selecionada em cada gráfico (índice) — independente
+        let RE_CACHE = null;                                  // séries calculadas na renderização da aba
+        const RE_CFG = {
+            rec: { op: 'RECEBIMENTO', titulo: 'Recebimentos por semana', rotulo: 'Recebimentos previstos', cor: '#E07B00', corAc: '#1E7B34', fundo: 'rgba(224,123,0,0.07)', fundoAc: 'rgba(30,123,52,0.07)' },
+            exp: { op: 'EXPEDICAO',   titulo: 'Expedições por semana',  rotulo: 'Expedições previstas', cor: '#1D9BD7', corAc: '#1D9BD7', fundo: 'rgba(29,155,215,0.07)', fundoAc: 'rgba(29,155,215,0.07)' }
+        };
+
+        // Semana no MESMO padrão da planilha: Excel NÚMSEMANA(data;2) — semana começa na
+        // segunda-feira e a semana 1 é a que contém 1º de janeiro (ex.: 28–31/12/2026 = 53/2026,
+        // 01–03/01/2027 = 1/2027, 04/01/2027 = 2/2027). 'aaaa-mm-dd' → { ano, sem, chave }
+        const reUTC = (y, m, d) => new Date(Date.UTC(y, m, d));
+        function reInicioSem1(ano) { const j1 = reUTC(ano, 0, 1), dw = j1.getUTCDay() || 7; return reUTC(ano, 0, 1 - (dw - 1)); }
+        function reSemanaISO(iso) {
+            const [y, m, d] = iso.split('-').map(Number);
+            const sem = Math.floor((reUTC(y, m - 1, d) - reInicioSem1(y)) / (7 * 86400000)) + 1;
+            return { ano: y, sem, chave: y * 100 + sem };
+        }
+        const reUltSemAno = ano => reSemanaISO(`${ano}-12-31`).sem;
+        function reSegunda(ano, sem) {   // 1º dia da semana dentro do ano (a semana 1 começa em 1º/jan)
+            const ini = reInicioSem1(ano); ini.setUTCDate(ini.getUTCDate() + (sem - 1) * 7);
+            return ini < reUTC(ano, 0, 1) ? reUTC(ano, 0, 1) : ini;
+        }
+        const reIsoUTC = d => d.toISOString().slice(0, 10);
+        function reProxSemana(s) {
+            const p = s.sem < reUltSemAno(s.ano) ? { ano: s.ano, sem: s.sem + 1 } : { ano: s.ano + 1, sem: 1 };
+            p.chave = p.ano * 100 + p.sem; return p;
+        }
+        const reRotuloSem = s => `${s.sem}/${s.ano}`;
+        function rePeriodoSem(s) {
+            const ini = reSegunda(s.ano, s.sem), fim = reInicioSem1(s.ano);
+            fim.setUTCDate(fim.getUTCDate() + s.sem * 7 - 1);
+            const dez31 = reUTC(s.ano, 11, 31); const f2 = fim > dez31 ? dez31 : fim;
+            const f = d => `${gePad(d.getUTCDate())}/${gePad(d.getUTCMonth() + 1)}`;
+            return `${f(ini)} – ${f(f2)}/${f2.getUTCFullYear()}`;
+        }
+
+        // Faixa de meses sob o eixo X (mesmo padrão da Curva S). O mês de cada semana é o mês em que
+        // cai a maior parte dos seus dias (ex.: 53/2026 = 28–31/12 → Dez/26; 1/2027 = 01–03/01 → Jan/27).
+        const RE_MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+        function reMesDaSemana(s) {
+            const ini = reSegunda(s.ano, s.sem), fim = reInicioSem1(s.ano);
+            fim.setUTCDate(fim.getUTCDate() + s.sem * 7 - 1);
+            const dez31 = reUTC(s.ano, 11, 31), f = fim > dez31 ? dez31 : fim;
+            const meio = new Date((ini.getTime() + f.getTime()) / 2 + 43200000);
+            return { mes: RE_MESES[meio.getUTCMonth()], ano: meio.getUTCFullYear() };
+        }
+        function rePluginFaixaMeses(semanas) {
+            const grupos = [];
+            semanas.forEach((s, i) => {
+                const { mes, ano } = reMesDaSemana(s), ult = grupos[grupos.length - 1];
+                if (ult && ult.mes === mes && ult.ano === ano) ult.fim = i; else grupos.push({ inicio: i, fim: i, mes, ano });
+            });
+            return {
+                id: 'reFaixaMeses',
+                afterDraw(chart) {
+                    const x = chart.scales.x, c2d = chart.ctx;
+                    const lc = semanas.length > 1 ? x.getPixelForValue(1) - x.getPixelForValue(0) : (chart.chartArea.right - chart.chartArea.left);
+                    const y0 = x.bottom + 6, h = 18;
+                    c2d.save();
+                    const faixa = g => [x.getPixelForValue(g.inicio) - lc / 2, x.getPixelForValue(g.fim) + lc / 2];
+                    grupos.forEach((g, k) => {   // 1º os fundos, depois os textos (um mês de 1 semana não fica coberto)
+                        const [left, right] = faixa(g);
+                        c2d.fillStyle = k % 2 === 0 ? '#F1F5F9' : '#FFFFFF';
+                        c2d.fillRect(left, y0, right - left, h);
+                    });
+                    grupos.forEach((g, k) => {
+                        const [left, right] = faixa(g);
+                        c2d.fillStyle = '#475569'; c2d.font = "600 11px 'Segoe UI', system-ui, sans-serif";
+                        c2d.textAlign = 'center'; c2d.textBaseline = 'middle';
+                        if (right - left > 20) c2d.fillText(`${g.mes}/${String(g.ano).slice(-2)}`, (left + right) / 2, y0 + h / 2);
+                        if (k > 0) {
+                            c2d.strokeStyle = '#CBD5E1'; c2d.lineWidth = 1;
+                            c2d.beginPath(); c2d.moveTo(left, chart.chartArea.bottom); c2d.lineTo(left, y0 + h); c2d.stroke();
+                        }
+                    });
+                    c2d.restore();
+                }
+            };
+        }
+
+        // MESMA sistemática do gráfico comparativo: cada REGISTRO (linha) da operação conta uma vez,
+        // pela semana da Data planj. (padrão NÚMSEMANA da planilha), de RC_INI a RC_FIM.
+        function reEventos(opNorm) {
+            const iniK = RC_INI.ano * 100 + RC_INI.sem, fimK = RC_FIM.ano * 100 + RC_FIM.sem;
+            const out = { eventos: [], semData: 0, fora: 0, total: 0 };
+            GE_DADOS.forEach(r => {
+                if (normalizarTexto(r.op) !== opNorm) return;
+                out.total++;
+                if (!r.planj) { out.semData++; return; }
+                const k = reSemanaISO(r.planj).chave;
+                if (k < iniK || k > fimK) { out.fora++; return; }
+                out.eventos.push({ data: r.planj, tipo: r.tipo, cli: r.cli, rolo: r.rolo });
+            });
+            return out;
+        }
+
+        // As duas séries sobre o MESMO eixo fixo de semanas (RC_INI a RC_FIM), com zero onde não houver registro.
+        function reCalcular() {
+            const base = { rec: reEventos('RECEBIMENTO'), exp: reEventos('EXPEDICAO') };
+            const fimK = RC_FIM.ano * 100 + RC_FIM.sem;
+            let s = { ano: RC_INI.ano, sem: RC_INI.sem, chave: RC_INI.ano * 100 + RC_INI.sem };
+            const semanas = [];
+            for (let guard = 0; s.chave <= fimK && guard < 200; guard++) { semanas.push(s); s = reProxSemana(s); }
+            const idx = new Map(semanas.map((w, i) => [w.chave, i]));
+            const hojeSem = reSemanaISO(geHojeISO());
+            const serie = (ev) => {
+                const linhas = semanas.map(() => ({ qtd: 0, Nova: 0, Refrisada: 0, Outros: 0, clientes: {}, cliTipo: {} }));
+                ev.forEach(e => {
+                    const L = linhas[idx.get(reSemanaISO(e.data).chave)];
+                    L.qtd++; L[e.tipo] = (L[e.tipo] || 0) + 1;
+                    const c = e.cli || '(sem cliente)'; L.clientes[c] = (L.clientes[c] || 0) + 1;
+                    const ct = L.cliTipo[c] || (L.cliTipo[c] = { Nova: 0, Refrisada: 0, Outros: 0 }); ct[e.tipo]++;
+                });
+                let ac = 0; linhas.forEach(L => { ac += L.qtd; L.acum = ac; });
+                return linhas;
+            };
+            return { base, semanas, idxAtual: idx.has(hojeSem.chave) ? idx.get(hojeSem.chave) : -1, rec: serie(base.rec.eventos), exp: serie(base.exp.eventos) };
+        }
+
+        // ---------------------------------------------------------------------
+        // Gráfico comparativo RECEBIMENTOS × EXPEDIÇÕES por Sem/Ano (26/2026 a 17/2027)
+        //   · Fonte: aba "BaseCurvaS Entressaf 2026-2027" (GE_DADOS) — sem base paralela.
+        //   · Conta REGISTROS (linhas) da coluna OPERAÇÕES = RECEBIMENTO / EXPEDIÇÃO,
+        //     agrupados pela coluna Sem/Ano. Cada linha conta uma única vez.
+        //   · Todas as semanas ISO do intervalo aparecem (inclusive 53/2026), com zero quando
+        //     não houver registro.
+        // ---------------------------------------------------------------------
+        const RC_INI = { ano: 2026, sem: 26 }, RC_FIM = { ano: 2027, sem: 17 };
+        let RC_CHART = null;
+
+        // Texto da célula Sem/Ano → chave ano*100+sem (aceita "26/2026", "26-2026", "26/26")
+        function rcChaveSemAno(v) {
+            const m = String(v || '').match(/(\d{1,2})\s*[\/\-.]\s*(\d{2,4})/);
+            if (!m) return null;
+            const sem = parseInt(m[1], 10); let ano = parseInt(m[2], 10);
+            if (ano < 100) ano += 2000;
+            if (sem < 1 || sem > 53) return null;
+            return ano * 100 + sem;
+        }
+
+        function rcCalcular() {
+            const semanas = [];
+            let s = { ano: RC_INI.ano, sem: RC_INI.sem, chave: RC_INI.ano * 100 + RC_INI.sem };
+            const iniK = RC_INI.ano * 100 + RC_INI.sem, fimK = RC_FIM.ano * 100 + RC_FIM.sem;
+            for (let g = 0; s.chave <= fimK && g < 200; g++) { semanas.push(s); s = reProxSemana(s); }
+            const idx = new Map(semanas.map((w, i) => [w.chave, i]));
+            const rec = semanas.map(() => 0), exp = semanas.map(() => 0);
+            const novoV = () => ({ total: 0, noIntervalo: 0, antes: 0, depois: 0, semData: 0, difSemana: 0 });
+            const val = { rec: novoV(), exp: novoV() };
+            GE_DADOS.forEach(r => {
+                const op = normalizarTexto(r.op);
+                const id = op === 'RECEBIMENTO' ? 'rec' : op === 'EXPEDICAO' ? 'exp' : null;
+                if (!id) return;
+                const V = val[id]; V.total++;
+                if (!r.planj) { V.semData++; return; }
+                const w = reSemanaISO(r.planj);
+                // Conferência: a coluna SEMANA PLANEJ. (quando existir) bate com a semana da Data planj.?
+                const semCol = parseInt(String(r.semano || '').match(/\d+/)?.[0] || '', 10);
+                if (r.semano && semCol !== w.sem) V.difSemana++;
+                if (w.chave < iniK) { V.antes++; return; }
+                if (w.chave > fimK) { V.depois++; return; }
+                (id === 'rec' ? rec : exp)[idx.get(w.chave)]++;
+                V.noIntervalo++;
+            });
+            const soma = a => a.reduce((x, y) => x + y, 0);
+            const fecha = V => V.total === V.noIntervalo + V.antes + V.depois + V.semData;
+            const hojeK = reSemanaISO(geHojeISO()).chave;
+            return {
+                semanas, rec, exp, val,
+                ok: soma(rec) === val.rec.noIntervalo && soma(exp) === val.exp.noIntervalo && fecha(val.rec) && fecha(val.exp),
+                idxAtual: idx.has(hojeK) ? idx.get(hojeK) : -1
+            };
+        }
+
+        function rcPainelHTML() {
+            return `
+                <div class="curva-s-card ge-panel re-panel" id="rcPanel">
+                    <div class="hd">
+                        <div><h3>Recebimentos × Expedições previstos por semana</h3>
+                            <div class="desc">Quantidade de registros da coluna OPERAÇÕES por semana da <b>Data planj.</b> — ${reRotuloSem(RC_INI)} a ${reRotuloSem(RC_FIM)}</div></div>
+                        <div class="rc-legenda" id="rcLegenda"></div>
+                    </div>
+                    <div class="ge-chartbox rc-chartbox"><canvas id="rcChart"></canvas></div>
+                    <div class="re-tabwrap" id="rcTab"></div>
+                    <div class="rc-valid" id="rcValid"></div>
+                </div>`;
+        }
+
+        function rcDesenhar() {
+            if (RC_CHART) { RC_CHART.destroy(); RC_CHART = null; }
+            const cv = document.getElementById('rcChart');
+            if (!cv) return;
+            const C = rcCalcular();
+            const labels = C.semanas.map(reRotuloSem);
+            const COR_REC = '#E07B00', COR_EXP = '#1D9BD7';
+            const FONTE = "'Segoe UI', system-ui, sans-serif";
+            const soma = a => a.reduce((x, y) => x + y, 0);
+
+            document.getElementById('rcLegenda').innerHTML = `
+                <span><i style="background:${COR_REC}"></i>RECEBIMENTOS <b>${geNf(soma(C.rec))}</b></span>
+                <span><i style="background:${COR_EXP}"></i>EXPEDIÇÕES <b>${geNf(soma(C.exp))}</b></span>`;
+
+            const cel = (v, i) => `<td class="${i === C.idxAtual ? 'atual' : ''}${v === 0 ? ' zero' : ''}">${geNf(v)}</td>`;
+            document.getElementById('rcTab').innerHTML = `<table class="re-tab"><thead><tr><th>Sem/Ano</th>${labels.map((l, i) => `<th class="${i === C.idxAtual ? 'atual' : ''}">${l}</th>`).join('')}<th>Total</th></tr></thead>
+                <tbody>
+                <tr><td class="lbl"><i style="background:${COR_REC}"></i>Recebimentos</td>${C.rec.map(cel).join('')}<td class="tot">${geNf(soma(C.rec))}</td></tr>
+                <tr><td class="lbl"><i style="background:${COR_EXP}"></i>Expedições</td>${C.exp.map(cel).join('')}<td class="tot">${geNf(soma(C.exp))}</td></tr>
+                </tbody></table>`;
+
+            const linhaVal = (nome, V) => {
+                const fora = [];
+                if (V.antes) fora.push(`${geNf(V.antes)} antes de ${reRotuloSem(RC_INI)}`);
+                if (V.depois) fora.push(`${geNf(V.depois)} depois de ${reRotuloSem(RC_FIM)}`);
+                if (V.semData) fora.push(`${geNf(V.semData)} sem Data planj.`);
+                const dif = V.difSemana ? ` · <span class="aviso">${geNf(V.difSemana)} com "SEMANA PLANEJ." diferente da semana da Data planj. (vale a data)</span>` : '';
+                return `<b>${nome}:</b> ${geNf(V.total)} registros na base · ${geNf(V.noIntervalo)} no intervalo${fora.length ? ' · não contados: ' + fora.join(', ') : ''}${dif}`;
+            };
+            document.getElementById('rcValid').innerHTML = `
+                <span class="${C.ok ? 'ok' : 'erro'}"><i class="fa-solid ${C.ok ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i>
+                ${C.ok ? `Conferência OK — ${C.semanas.length} semanas (${labels[0]} a ${labels[labels.length - 1]}), semana da Data planj. (padrão NÚMSEMANA da planilha); soma das semanas = registros no intervalo` : 'Conferência com divergência — verifique a base'}</span>
+                <span>${linhaVal('RECEBIMENTO', C.val.rec)}</span>
+                <span>${linhaVal('EXPEDIÇÃO', C.val.exp)}</span>`;
+
+            const pluginSemAtual = {
+                id: 'rcSemAtual',
+                beforeDatasetsDraw(chart) {
+                    if (C.idxAtual < 0) return;
+                    const x = chart.scales.x, { top, bottom } = chart.chartArea, c2d = chart.ctx;
+                    const lc = x.getPixelForValue(1) - x.getPixelForValue(0), px = x.getPixelForValue(C.idxAtual);
+                    c2d.save();
+                    c2d.fillStyle = 'rgba(37,99,235,0.07)'; c2d.fillRect(px - lc / 2, top, lc, bottom - top);
+                    c2d.font = `700 9.5px ${FONTE}`; c2d.fillStyle = '#1D4ED8'; c2d.textAlign = 'center';
+                    c2d.fillText('SEMANA ATUAL', Math.min(Math.max(px, chart.chartArea.left + 34), chart.chartArea.right - 34), top - 6);
+                    c2d.restore();
+                }
+            };
+            // Rótulo do maior valor acima do ponto e do menor abaixo, para não sobrepor
+            // (empate: Recebimentos acima, Expedições abaixo)
+            const rotulo = (serie, outra, cor, ganhaEmpate) => ({
+                display: (c) => serie[c.dataIndex] > 0,
+                align: (c) => (serie[c.dataIndex] > outra[c.dataIndex] || (ganhaEmpate && serie[c.dataIndex] === outra[c.dataIndex])) ? 'top' : 'bottom',
+                anchor: 'center', offset: 5, clamp: true,
+                color: cor, font: { family: FONTE, size: 11, weight: '700' },
+                formatter: v => geNf(v)
+            });
+            const ds = (nome, dados, outra, cor, ganhaEmpate) => ({
+                label: nome, data: dados, borderColor: cor, backgroundColor: cor,
+                borderWidth: 2.5, tension: 0, fill: false,
+                pointRadius: 3.5, pointHoverRadius: 6, pointBackgroundColor: cor, pointBorderColor: '#fff', pointBorderWidth: 1.5,
+                datalabels: rotulo(dados, outra, cor, ganhaEmpate)
+            });
+
+            RC_CHART = new Chart(cv, {
+                type: 'line',
+                data: { labels, datasets: [ds('RECEBIMENTOS', C.rec, C.exp, COR_REC, true), ds('EXPEDIÇÕES', C.exp, C.rec, COR_EXP, false)] },
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+                    interaction: { mode: 'index', intersect: false },
+                    layout: { padding: { top: 24, right: 16, bottom: 30 } },
+                    scales: {
+                        y: {
+                            beginAtZero: true, grace: '12%',
+                            title: { display: true, text: 'Qtd. de operações', color: '#64748B', font: { family: FONTE, size: 11, weight: '600' } },
+                            ticks: { precision: 0, color: '#64748B', font: { family: FONTE, size: 11 } },
+                            grid: { color: '#EEF2F6' }, border: { display: false }
+                        },
+                        x: {
+                            ticks: { autoSkip: false, maxRotation: 0, color: '#475569', callback: (v, i) => String(C.semanas[i].sem),
+                                font: (c) => ({ family: FONTE, size: 10.5, weight: c.index === C.idxAtual ? '800' : '500' }) },
+                            grid: { color: '#F5F7FA' }, border: { color: '#CBD5E1' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0F172A', padding: 12, cornerRadius: 8, boxPadding: 4,
+                            titleFont: { family: FONTE, size: 13, weight: '700' }, bodyFont: { family: FONTE, size: 12 },
+                            callbacks: {
+                                title: (it) => [`Semana ${labels[it[0].dataIndex]}${it[0].dataIndex === C.idxAtual ? ' · atual' : ''}`, rePeriodoSem(C.semanas[it[0].dataIndex])],
+                                label: (c) => ` ${c.dataset.label}: ${geNf(c.parsed.y)}`
+                            }
+                        }
+                    }
+                },
+                plugins: [ChartDataLabels, pluginSemAtual, rePluginFaixaMeses(C.semanas)]
+            });
+        }
+
+        function TabRecebExped(t) {
+            Object.keys(RE_CHARTS).forEach(k => { RE_CHARTS[k].destroy(); delete RE_CHARTS[k]; });
+            if (!GE_DADOS.length) {
+                const listaAbas = ULTIMAS_ABAS_PLANILHA.length ? `<p style="margin-top:8px;">Abas encontradas nesta planilha: ${ULTIMAS_ABAS_PLANILHA.map(a => escapeHtml(a)).join(', ')}</p>` : '';
+                t.innerHTML = `<div class="state-empty"><p>Aba "BaseCurvaS Entressafra 2026-2027" não encontrada ou sem registros na planilha.</p>${listaAbas}</div>`;
+                return;
+            }
+            RE_CACHE = reCalcular();
+            const B = RE_CACHE.base;
+            const clientes = [...new Set(GE_DADOS.map(r => r.cli))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'pt'));
+
+            const painel = (id) => {
+                const c = RE_CFG[id];
+                return `
+                <div class="curva-s-card ge-panel re-panel">
+                    <div class="hd">
+                        <div><h3>${c.titulo}</h3><div class="desc" id="reDesc_${id}"></div></div>
+                        <div class="ge-fgroup"><label>Visualização</label>
+                            <div class="ge-seg" id="reSeg_${id}">
+                                <button data-re-graf="${id}" data-re-modo="semanal">Frequência semanal</button><button data-re-graf="${id}" data-re-modo="acumulado">Acumulado</button>
+                            </div></div>
+                    </div>
+                    <div class="re-resumo" id="reResumo_${id}"></div>
+                    <div class="re-corpo">
+                        <div class="ge-chartbox re-chartbox"><canvas id="reCh_${id}"></canvas></div>
+                        <aside class="re-det" id="reDet_${id}"></aside>
+                    </div>
+                    <div class="re-tabwrap" id="reTab_${id}"></div>
+                </div>`;
+            };
+
+            t.innerHTML = `
+            <div class="ge-wrap" id="reRoot">
+                <div class="curva-s-card">
+                    <div class="curva-s-header cs-header-exec">
+                        <div class="cs-identidade">
+                            <div class="curva-s-logo"><i class="fa-solid fa-gear"></i><div class="logo-txt">FUNDIÇÃO<span>MORENO</span></div></div>
+                            <div class="cs-identidade-sep"></div>
+                            <div class="curva-s-title">Recebimentos × Expedições · Entressafra 2026-2027<small>Registros previstos por semana da Data planj. — ${reRotuloSem(RC_INI)} a ${reRotuloSem(RC_FIM)}</small></div>
+                        </div>
+                        <div class="ge-meta">Fonte: aba <b>${escapeHtml(GE_ABA_NOME)}</b> (operações RECEBIMENTO e EXPEDIÇÃO, "Data planj.")<br>Semana no padrão NÚMSEMANA da planilha · Semana atual: <b>${reRotuloSem(reSemanaISO(geHojeISO()))}</b></div>
+                    </div>
+                    <div class="ge-kpis re-kpis">
+                        <div class="ge-kpi k-pend"><div class="lbl">Recebimentos previstos</div><div class="val">${geNf(B.rec.eventos.length)}</div><div class="foot">${[B.rec.fora ? `${geNf(B.rec.fora)} fora do intervalo` : '', B.rec.semData ? `${geNf(B.rec.semData)} sem Data planj.` : ''].filter(Boolean).join(' · ') || 'todos os registros dentro do intervalo'}</div></div>
+                        <div class="ge-kpi re-k-exp"><div class="lbl">Expedições previstas</div><div class="val">${geNf(B.exp.eventos.length)}</div><div class="foot">${[B.exp.fora ? `${geNf(B.exp.fora)} fora do intervalo` : '', B.exp.semData ? `${geNf(B.exp.semData)} sem Data planj.` : ''].filter(Boolean).join(' · ') || 'todos os registros dentro do intervalo'}</div></div>
+                        <div class="ge-kpi k-prev re-k-cli"><div class="lbl">Clientes considerados</div><div class="foot re-cli">${clientes.map(c => geEsc(c)).join(' · ') || '—'}</div></div>
+                    </div>
+                </div>
+                ${rcPainelHTML()}
+                ${RE_CACHE.semanas.length ? painel('rec') + painel('exp') : ''}
+                <div class="ge-foot">Todos os gráficos desta aba contam os REGISTROS da coluna OPERAÇÕES (RECEBIMENTO / EXPEDIÇÃO) pela semana da "Data planj." — semana no padrão NÚMSEMANA(data;2) da planilha —, de ${reRotuloSem(RC_INI)} a ${reRotuloSem(RC_FIM)}. Registros sem Data planj. ou fora do intervalo não são contados. Todos usam o mesmo eixo de semanas.</div>
+            </div>`;
+
+            rcDesenhar();
+            if (!RE_CACHE.semanas.length) return;
+            const root = document.getElementById('reRoot');
+            root.addEventListener('click', e => {
+                const lp = e.target.closest('[data-re-limpar]');
+                if (lp) { reSelecionar(lp.dataset.reLimpar, null); return; }
+                const b = e.target.closest('[data-re-graf]');
+                if (!b) return;
+                RE_MODO[b.dataset.reGraf] = b.dataset.reModo;   // altera SÓ o gráfico clicado
+                reDesenhar(b.dataset.reGraf);
+            });
+            reDesenhar('rec');
+            reDesenhar('exp');
+        }
+
+        // Desenha (ou redesenha) um único gráfico, conforme o seu próprio modo
+        function reDesenhar(id) {
+            const C = RE_CACHE, cfg = RE_CFG[id];
+            if (!C || !C.semanas.length) return;
+            const acum = RE_MODO[id] === 'acumulado';
+            const linhas = C[id];
+            const labels = C.semanas.map(reRotuloSem);
+            const valores = linhas.map(L => acum ? L.acum : L.qtd);
+            const cor = acum ? cfg.corAc : cfg.cor;
+            const FONTE = "'Segoe UI', system-ui, sans-serif";
+            const total = linhas.length ? linhas[linhas.length - 1].acum : 0;
+
+            document.querySelectorAll(`#reSeg_${id} button`).forEach(b => b.classList.toggle('active', b.dataset.reModo === RE_MODO[id]));
+            const desc = document.getElementById(`reDesc_${id}`);
+            if (desc) desc.textContent = acum
+                ? `${cfg.rotulo} — soma da semana com todas as semanas anteriores do período.`
+                : `${cfg.rotulo} em cada semana, individualmente (sem acumular).`;
+
+            // Resumo: total, pico semanal e média nas semanas com movimento
+            const comMov = linhas.filter(L => L.qtd > 0);
+            let iPico = -1; linhas.forEach((L, i) => { if (iPico === -1 || L.qtd > linhas[iPico].qtd) iPico = i; });
+            const media = comMov.length ? total / comMov.length : 0;
+            const res = document.getElementById(`reResumo_${id}`);
+            if (res) res.innerHTML = `
+                <span><b>${geNf(total)}</b> registros no período</span>
+                <span>Pico: <b>${iPico >= 0 && linhas[iPico].qtd ? `${geNf(linhas[iPico].qtd)} na sem. ${labels[iPico]}` : '—'}</b></span>
+                <span>Média: <b>${media.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}</b> por semana com movimento (${comMov.length} sem.)</span>`;
+
+            // Linha de valores sob o gráfico (mesmo padrão das planilhas de acompanhamento)
+            const tab = document.getElementById(`reTab_${id}`);
+            if (tab) tab.innerHTML = `<table class="re-tab"><thead><tr><th>Semana</th>${labels.map((l, i) => `<th data-i="${i}" class="${i === C.idxAtual ? 'atual' : ''}">${l}</th>`).join('')}</tr></thead>
+                <tbody><tr><td class="lbl"><i style="background:${cor}"></i>${acum ? 'Acumulado' : 'Na semana'}</td>${valores.map((v, i) => `<td data-i="${i}" class="${i === C.idxAtual ? 'atual' : ''}${v === 0 ? ' zero' : ''}">${geNf(v)}</td>`).join('')}</tr></tbody></table>`;
+
+            // Destaque da semana atual
+            const pluginSemAtual = {
+                id: 'reSemAtual',
+                beforeDatasetsDraw(chart) {
+                    if (C.idxAtual < 0) return;
+                    const x = chart.scales.x, { top, bottom } = chart.chartArea, c2d = chart.ctx;
+                    const lc = labels.length > 1 ? x.getPixelForValue(1) - x.getPixelForValue(0) : 40;
+                    const px = x.getPixelForValue(C.idxAtual);
+                    c2d.save();
+                    c2d.fillStyle = 'rgba(37,99,235,0.07)'; c2d.fillRect(px - lc / 2, top, lc, bottom - top);
+                    c2d.font = `700 9.5px ${FONTE}`; c2d.fillStyle = '#1D4ED8'; c2d.textAlign = 'center';
+                    c2d.fillText('SEMANA ATUAL', Math.min(Math.max(px, chart.chartArea.left + 34), chart.chartArea.right - 34), top - 6);
+                    c2d.restore();
+                }
+            };
+
+            // Destaque da semana SELECIONADA (faixa na cor da série + contorno)
+            const pluginSelecao = {
+                id: 'reSelecao',
+                beforeDatasetsDraw(chart) {
+                    const i = RE_SEL[id];
+                    if (i === null || i === undefined) return;
+                    const x = chart.scales.x, { top, bottom } = chart.chartArea, c2d = chart.ctx;
+                    const lc = labels.length > 1 ? x.getPixelForValue(1) - x.getPixelForValue(0) : 40;
+                    const px = x.getPixelForValue(i);
+                    c2d.save();
+                    c2d.globalAlpha = 0.14; c2d.fillStyle = cor; c2d.fillRect(px - lc / 2, top, lc, bottom - top);
+                    c2d.globalAlpha = 0.9; c2d.strokeStyle = cor; c2d.lineWidth = 1.5;
+                    c2d.strokeRect(px - lc / 2 + 0.75, top + 0.75, lc - 1.5, bottom - top - 1.5);
+                    c2d.restore();
+                }
+            };
+
+            // Rótulos: no modo semanal, semanas com movimento; no acumulado, onde a curva sobe e no último ponto
+            const mostraRotulo = (i) => acum
+                ? (linhas[i].qtd > 0 || i === valores.length - 1) && valores[i] > 0
+                : valores[i] > 0;
+
+            if (RE_CHARTS[id]) RE_CHARTS[id].destroy();
+            RE_CHARTS[id] = new Chart(document.getElementById(`reCh_${id}`), {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: acum ? `${cfg.rotulo} (acumulado)` : cfg.rotulo,
+                        data: valores,
+                        borderColor: cor, backgroundColor: acum ? cfg.fundoAc : cfg.fundo,
+                        borderWidth: 2.5, tension: 0, fill: 'origin',
+                        pointRadius: (c) => c.dataIndex === RE_SEL[id] ? 7 : 3.5, pointHoverRadius: 6,
+                        pointBackgroundColor: cor, pointBorderColor: '#fff', pointBorderWidth: (c) => c.dataIndex === RE_SEL[id] ? 2.5 : 1.5,
+                        datalabels: {
+                            display: (c) => mostraRotulo(c.dataIndex),
+                            align: 'top', anchor: 'end', offset: 4, clamp: true,
+                            color: '#111827', font: { family: FONTE, size: 11, weight: '700' },
+                            formatter: v => geNf(v)
+                        }
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+                    interaction: { mode: 'index', intersect: false },
+                    layout: { padding: { top: 22, right: 18, bottom: 30 } },
+                    onClick: (evt, els, chart) => {
+                        const v = chart.scales.x.getValueForPixel(evt.x);
+                        const i = Math.min(labels.length - 1, Math.max(0, Math.round(v)));
+                        reSelecionar(id, i);
+                    },
+                    onHover: (evt, els, chart) => { chart.canvas.style.cursor = 'pointer'; },
+                    scales: {
+                        y: {
+                            beginAtZero: true, grace: '12%',
+                            title: { display: true, text: 'Qtd. de operações', color: '#64748B', font: { family: FONTE, size: 11, weight: '600' } },
+                            ticks: { precision: 0, color: '#64748B', font: { family: FONTE, size: 11 } },
+                            grid: { color: '#EEF2F6' }, border: { display: false }
+                        },
+                        x: {
+                            ticks: { autoSkip: false, maxRotation: 0, color: '#475569', callback: (v, i) => String(C.semanas[i].sem), font: (c) => ({ family: FONTE, size: 10.5, weight: c.index === C.idxAtual ? '800' : '500' }) },
+                            grid: { color: '#F5F7FA' }, border: { color: '#CBD5E1' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        // Sem balão flutuante: o detalhamento da semana vai para a tabela lateral (clique na semana)
+                        tooltip: { enabled: false }
+                    }
+                },
+                plugins: [ChartDataLabels, pluginSemAtual, pluginSelecao, rePluginFaixaMeses(C.semanas)]
+            });
+            reRenderDetalhe(id);
+        }
+
+        // Seleciona (ou limpa, com i = null) a semana de UM gráfico — não afeta o outro
+        function reSelecionar(id, i) {
+            RE_SEL[id] = i;
+            const ch = RE_CHARTS[id];
+            if (ch) ch.update('none');
+            reRenderDetalhe(id);
+        }
+
+        // Tabela lateral fixa com o detalhamento da semana selecionada
+        function reRenderDetalhe(id) {
+            const box = document.getElementById(`reDet_${id}`);
+            const C = RE_CACHE, cfg = RE_CFG[id];
+            if (!box || !C) return;
+            const i = RE_SEL[id];
+            const cor = RE_MODO[id] === 'acumulado' ? cfg.corAc : cfg.cor;
+            document.querySelectorAll(`#reTab_${id} [data-i]`).forEach(el => el.classList.toggle('sel', i !== null && +el.dataset.i === i));
+            if (i === null || i === undefined || !C[id][i]) {
+                box.innerHTML = `
+                    <div class="re-det-hd"><div><div class="re-det-tit">Detalhamento da semana</div><div class="re-det-sub">${cfg.rotulo}</div></div></div>
+                    <div class="re-det-vazio"><i class="fa-regular fa-hand-pointer"></i><span>Clique em uma semana do gráfico para ver o detalhamento.</span></div>`;
+                return;
+            }
+            const L = C[id][i], s = C.semanas[i];
+            const clientes = Object.entries(L.clientes).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt'));
+            const linhaCli = clientes.map(([cli, q]) => {
+                const t = L.cliTipo[cli] || {};
+                return `<tr><td class="cli">${geEsc(cli)}</td><td>${geNf(t.Nova || 0)}</td><td>${geNf(t.Refrisada || 0)}</td><td class="q">${geNf(q)}</td></tr>`;
+            }).join('');
+            box.innerHTML = `
+                <div class="re-det-hd" style="border-top-color:${cor}">
+                    <div><div class="re-det-tit">Semana ${reRotuloSem(s)}${i === C.idxAtual ? ' <span class="re-det-atual">atual</span>' : ''}</div>
+                    <div class="re-det-sub">${rePeriodoSem(s)}</div></div>
+                    <button class="re-det-limpar" data-re-limpar="${id}" title="Limpar seleção"><i class="fa-solid fa-xmark"></i> Limpar</button>
+                </div>
+                <table class="re-det-resumo">
+                    <tr><th>Semana/Ano</th><td>${reRotuloSem(s)}</td></tr>
+                    <tr><th>Período</th><td>${rePeriodoSem(s)}</td></tr>
+                    <tr><th>Quantidade semanal</th><td class="q" style="color:${cor}">${geNf(L.qtd)}</td></tr>
+                    <tr><th>Quantidade acumulada</th><td class="q">${geNf(L.acum)}</td></tr>
+                    <tr><th>Camisas Novas</th><td>${geNf(L.Nova || 0)}</td></tr>
+                    <tr><th>Camisas Refrisadas</th><td>${geNf(L.Refrisada || 0)}</td></tr>
+                    ${L.Outros ? `<tr><th>Outros</th><td>${geNf(L.Outros)}</td></tr>` : ''}
+                </table>
+                <div class="re-det-cli-tit">Por cliente <span>${clientes.length} cliente${clientes.length === 1 ? '' : 's'}</span></div>
+                <div class="re-det-cli">
+                    ${clientes.length ? `<table><colgroup><col><col class="n"><col class="n"><col class="n"></colgroup><thead><tr><th>Cliente</th><th>Novas</th><th>Refris.</th><th>Qtd.</th></tr></thead><tbody>${linhaCli}</tbody></table>`
+                    : '<div class="re-det-nada">Nenhum registro nesta semana.</div>'}
+                </div>
+                ${clientes.length ? `<table class="re-det-total"><colgroup><col><col class="n"><col class="n"><col class="n"></colgroup><tr><td>Total</td><td>${geNf(L.Nova || 0)}</td><td>${geNf(L.Refrisada || 0)}</td><td class="q">${geNf(L.qtd)}</td></tr></table>` : ''}`;
+        }
+
         function TrocarAba(tipo) {
             layout = tipo;
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            let btnId = {'CURVA_S':'navCurvaS', 'REL_PROG':'navRelProg', 'REL_GER':'navRelGer'}[tipo];
+            let btnId = {'CURVA_S':'navCurvaS', 'REL_PROG':'navRelProg', 'REL_GER':'navRelGer', 'REC_EXP':'navRecExp'}[tipo];
             if(document.getElementById(btnId)) document.getElementById(btnId).classList.add('active');
             
             document.getElementById('wrapperBusca').style.display = tipo === 'KANBAN' ? 'block' : 'none';
@@ -9321,6 +9936,7 @@
             // continua no código (sem uso) caso queira reativá-la no futuro.
             if(layout === "CURVA_S") TabCurvaS(trg);
             if(layout === "REL_GER") TabRelatorioGerencial(trg);
+            if(layout === "REC_EXP") TabRecebExped(trg);
             if(layout === "REL_PROG") {
                 let sem = document.getElementById('filtroSemanaGeral').value;
                 let d = BASE_PROD;
